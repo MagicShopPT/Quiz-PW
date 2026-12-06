@@ -1,0 +1,334 @@
+[
+  {
+    "id": "dom-01",
+    "topic": "dom",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Como é representado o documento HTML no DOM?",
+    "options": {
+      "A": "Como um array só de texto.",
+      "B": "Como uma árvore de nós acessível por código.",
+      "C": "Como um ficheiro CSS gerado pelo navegador.",
+      "D": "Como uma lista de pedidos de rede."
+    },
+    "answer": "B",
+    "explanation": "O navegador interpreta o HTML e constrói uma estrutura de nós que pode ser consultada e modificada por JavaScript.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "dom-02",
+    "topic": "dom",
+    "difficulty": "facil",
+    "type": "pratica",
+    "prompt": "Que etiqueta usarias para carregar o código de app.js como script externo?",
+    "options": {
+      "A": "<script href=\"app.js\"></script>",
+      "B": "<link rel=\"stylesheet\" href=\"app.js\">",
+      "C": "<script src=\"app.js\"></script>",
+      "D": "<script name=\"app.js\"></script>"
+    },
+    "answer": "C",
+    "explanation": "O atributo src indica o caminho do ficheiro JavaScript a carregar.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "dom-03",
+    "topic": "dom",
+    "difficulty": "facil",
+    "type": "pratica",
+    "prompt": "Qual expressão seleciona pelo ID sem usar a sintaxe de seletores CSS?",
+    "options": {
+      "A": "document.getElementById(\"#resultado\")",
+      "B": "document.getElementsByClassName(\"resultado\")",
+      "C": "document.getElementsByTagName(\"resultado\")",
+      "D": "document.getElementById(\"resultado\")"
+    },
+    "answer": "D",
+    "explanation": "getElementById recebe diretamente o ID, sem cardinal inicial.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 10
+      }
+    ]
+  },
+  {
+    "id": "dom-04",
+    "topic": "dom",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Que chamada procura todos os elementos pela classe aviso sem usar seletores CSS?",
+    "options": {
+      "A": "document.getElementsByClassName(\"aviso\")",
+      "B": "document.getElementsByTagName(\"aviso\")",
+      "C": "document.getElementById(\"aviso\")",
+      "D": "document.getElementsByClassName(\".aviso\")"
+    },
+    "answer": "A",
+    "explanation": "getElementsByClassName recebe o nome da classe sem ponto e devolve uma coleção com os elementos correspondentes.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "dom-05",
+    "topic": "dom",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Que elemento é guardado na variável primeiro?",
+    "code": "<section><p>Abertura</p><p class=\"nota\">Um</p>\n<p class=\"nota\">Dois</p></section>\n\nconst primeiro = document.querySelector(\"p.nota\");",
+    "options": {
+      "A": "O parágrafo com o texto Dois.",
+      "B": "O parágrafo com o texto Um.",
+      "C": "Uma lista com os dois parágrafos.",
+      "D": "O elemento section."
+    },
+    "answer": "B",
+    "explanation": "querySelector devolve o primeiro elemento que corresponde ao seletor CSS.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "dom-06",
+    "topic": "dom",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Quantos elementos são devolvidos por querySelectorAll(\"li.ativo\") neste documento?",
+    "code": "<ul><li class=\"ativo\">A</li><li>B</li>\n<li class=\"ativo\">C</li></ul>\n<p class=\"ativo\">D</p>",
+    "options": {
+      "A": "1",
+      "B": "3",
+      "C": "2",
+      "D": "0"
+    },
+    "answer": "C",
+    "explanation": "O seletor pede elementos li com a classe ativo. O elemento p com a mesma classe fica de fora.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 14
+      }
+    ]
+  },
+  {
+    "id": "dom-07",
+    "topic": "dom",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Queres escrever literalmente <b>Olá</b> num único nó, com as etiquetas visíveis. Que atribuição usas?",
+    "options": {
+      "A": "elemento.innerHTML = \"<b>Olá</b>\"",
+      "B": "elemento.remove(\"<b>Olá</b>\")",
+      "C": "elemento.querySelector(\"<b>Olá</b>\")",
+      "D": "elemento.textContent = \"<b>Olá</b>\""
+    },
+    "answer": "D",
+    "explanation": "textContent define texto simples, pelo que o navegador mostra os caracteres das etiquetas em vez de interpretar HTML.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 17
+      },
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": "dom-08",
+    "topic": "dom",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Qual é o efeito destas linhas num documento onde lista é um ul?",
+    "code": "const item = document.createElement(\"li\");\nitem.textContent = \"Revisão\";\nlista.appendChild(item);",
+    "options": {
+      "A": "Acrescentam à lista um li com o texto Revisão.",
+      "B": "Trocam a lista existente por um li.",
+      "C": "Acrescentam o texto depois da lista.",
+      "D": "Criam o li sem o inserir no documento."
+    },
+    "answer": "A",
+    "explanation": "createElement cria um nó desligado. appendChild insere-o no fim dos filhos da lista.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 18
+      },
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 20
+      }
+    ]
+  },
+  {
+    "id": "dom-09",
+    "topic": "dom",
+    "difficulty": "facil",
+    "type": "pratica",
+    "prompt": "Que chamada retira diretamente o elemento aviso do DOM?",
+    "options": {
+      "A": "aviso.cloneNode(true)",
+      "B": "aviso.remove()",
+      "C": "aviso.append(\" \")",
+      "D": "aviso.createElement(\"div\")"
+    },
+    "answer": "B",
+    "explanation": "remove retira o nó da sua posição no documento.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 21
+      }
+    ]
+  },
+  {
+    "id": "dom-10",
+    "topic": "dom",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Em que posição fica o novo nó quando painel é um elemento que já tem filhos?",
+    "code": "painel.prepend(document.createElement(\"h2\"));",
+    "options": {
+      "A": "Antes de painel, como seu irmão.",
+      "B": "Depois do último filho de painel.",
+      "C": "Antes do primeiro filho de painel, dentro de painel.",
+      "D": "Em substituição de painel."
+    },
+    "answer": "C",
+    "explanation": "prepend insere dentro do elemento, antes dos filhos existentes. before inseriria o nó como irmão anterior.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 23
+      }
+    ]
+  },
+  {
+    "id": "dom-11",
+    "topic": "dom",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Onde insere o parágrafo a operação apresentada?",
+    "code": "bloco.insertAdjacentHTML(\"afterend\", \"<p>Seguinte</p>\");",
+    "options": {
+      "A": "Como último filho de bloco.",
+      "B": "Antes do primeiro filho de bloco.",
+      "C": "Em substituição de bloco.",
+      "D": "Depois do elemento bloco, como seu irmão."
+    },
+    "answer": "D",
+    "explanation": "afterend insere imediatamente a seguir ao próprio elemento. beforeend inseriria no fim do seu conteúdo.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 25
+      }
+    ]
+  },
+  {
+    "id": "dom-12",
+    "topic": "dom",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Qual chamada substitui o nó atual por outro que já foi criado?",
+    "options": {
+      "A": "atual.replaceWith(novo)",
+      "B": "atual.appendChild(novo)",
+      "C": "atual.prepend(novo)",
+      "D": "atual.before(novo)"
+    },
+    "answer": "A",
+    "explanation": "replaceWith coloca o novo nó na posição do antigo. Os métodos de inserção mantêm o nó atual.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 26
+      }
+    ]
+  },
+  {
+    "id": "dom-13",
+    "topic": "dom",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Qual chamada cria uma cópia do nó painel incluindo os seus descendentes?",
+    "options": {
+      "A": "painel.cloneNode(false)",
+      "B": "painel.cloneNode(true)",
+      "C": "painel.createTextNode(true)",
+      "D": "painel.replaceWith(true)"
+    },
+    "answer": "B",
+    "explanation": "O argumento true pede uma cópia profunda e inclui os nós descendentes.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 27
+      }
+    ]
+  },
+  {
+    "id": "dom-14",
+    "topic": "dom",
+    "difficulty": "facil",
+    "type": "pratica",
+    "prompt": "Qual evento deve ser escutado no formulário para reagir à sua submissão?",
+    "options": {
+      "A": "blur",
+      "B": "resize",
+      "C": "submit",
+      "D": "keyup"
+    },
+    "answer": "C",
+    "explanation": "O evento submit pertence ao formulário e é acionado quando o formulário é submetido.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 30
+      }
+    ]
+  },
+  {
+    "id": "dom-15",
+    "topic": "dom",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Tens uma função registar. Qual linha a associa ao clique sem a executar durante a associação?",
+    "options": {
+      "A": "botao.addEventListener(\"click\", registar())",
+      "B": "botao.addEventListener(registar, \"click\")",
+      "C": "botao.addEventListener(\"submit\", registar)",
+      "D": "botao.addEventListener(\"click\", registar)"
+    },
+    "answer": "D",
+    "explanation": "O primeiro argumento é o tipo de evento e o segundo é a função a chamar quando esse evento ocorrer.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 32
+      },
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 33
+      }
+    ]
+  }
+]

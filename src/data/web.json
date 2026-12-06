@@ -1,0 +1,173 @@
+[
+  {
+    "id": "web-01",
+    "topic": "web",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Como se relacionam a Web e a Internet?",
+    "options": {
+      "A": "A Web é um sistema de acesso a recursos que funciona sobre a Internet.",
+      "B": "A Internet é um serviço de páginas dentro da Web.",
+      "C": "São dois nomes para o protocolo HTTP.",
+      "D": "A Web fornece a infraestrutura física de todas as redes."
+    },
+    "answer": "A",
+    "explanation": "A Internet é a rede de redes. A Web usa essa infraestrutura para permitir o acesso a documentos e outros recursos.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "web-02",
+    "topic": "web",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "No modelo cliente-servidor ilustrado na aula, quem inicia o pedido da página?",
+    "options": {
+      "A": "O servidor que aloja a página.",
+      "B": "O navegador, no papel de cliente.",
+      "C": "O código HTML que ainda está no servidor.",
+      "D": "O código de estado da resposta."
+    },
+    "answer": "B",
+    "explanation": "O navegador envia o pedido HTTP e o servidor processa-o e devolve uma resposta.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "web-03",
+    "topic": "web",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Qual é a interpretação da primeira linha desta mensagem HTTP?",
+    "code": "GET /agenda HTTP/1.1\nHost: exemplo.pt\nAccept: text/html",
+    "options": {
+      "A": "É uma resposta que confirma a leitura de /agenda.",
+      "B": "É um cabeçalho com o tipo do conteúdo.",
+      "C": "É a linha inicial de um pedido GET ao caminho /agenda.",
+      "D": "É a linha que declara a dimensão do corpo."
+    },
+    "answer": "C",
+    "explanation": "O método GET, o alvo /agenda e a versão HTTP aparecem na linha inicial do pedido.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "web-04",
+    "topic": "web",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "O que indica o cabeçalho da resposta apresentada?",
+    "code": "HTTP/1.1 200 OK\nContent-Type: application/json",
+    "options": {
+      "A": "O cliente enviou JSON no corpo do pedido.",
+      "B": "O recurso chama-se application/json.",
+      "C": "O servidor declarou o tamanho do corpo.",
+      "D": "O tipo de conteúdo devolvido é JSON."
+    },
+    "answer": "D",
+    "explanation": "Content-Type descreve o formato da representação transportada nesta resposta.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "web-05",
+    "topic": "web",
+    "difficulty": "facil",
+    "type": "pratica",
+    "prompt": "Que método HTTP escolherias para consultar a lista de produtos?",
+    "options": {
+      "A": "GET",
+      "B": "POST",
+      "C": "PUT",
+      "D": "DELETE"
+    },
+    "answer": "A",
+    "explanation": "GET é o método apresentado para obter a representação de um recurso.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "web-06",
+    "topic": "web",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Um pedido tem uma sintaxe inválida. Qual dos seguintes estados representa um erro do cliente no pedido?",
+    "options": {
+      "A": "200 OK",
+      "B": "400 Bad Request",
+      "C": "301 Moved Permanently",
+      "D": "500 Internal Server Error"
+    },
+    "answer": "B",
+    "explanation": "A família 4xx indica erros do cliente. O código 400 é aplicado a pedidos inválidos.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "web-07",
+    "topic": "web",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Qual é a cadeia de consulta da URL apresentada?",
+    "code": "https://estudo.exemplo.pt:8080/turmas?ano=2026",
+    "options": {
+      "A": "/turmas",
+      "B": "8080",
+      "C": "ano=2026",
+      "D": "estudo.exemplo.pt"
+    },
+    "answer": "C",
+    "explanation": "A consulta começa depois de ?. /turmas é o caminho e 8080 é o porto.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "web-08",
+    "topic": "web",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Qual é a função do DNS no exemplo da aula?",
+    "options": {
+      "A": "Determinar o método HTTP a enviar.",
+      "B": "Atribuir uma classe CSS ao documento.",
+      "C": "Converter o corpo JSON em HTML.",
+      "D": "Descobrir o endereço IP associado ao domínio."
+    },
+    "answer": "D",
+    "explanation": "A resolução DNS permite obter o endereço usado para estabelecer a ligação ao servidor.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 7
+      }
+    ]
+  }
+]

@@ -1,0 +1,576 @@
+[
+  {
+    "id": "css-01",
+    "topic": "css",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Na regra .aviso { color: red; }, qual é o seletor?",
+    "options": {
+      "A": ".aviso",
+      "B": "color",
+      "C": "red",
+      "D": "color: red"
+    },
+    "answer": "A",
+    "explanation": "O seletor identifica os elementos abrangidos pela regra. color é a propriedade e red é o valor.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "css-02",
+    "topic": "css",
+    "difficulty": "facil",
+    "type": "pratica",
+    "prompt": "Como ligarias um ficheiro externo de estilos chamado tema.css?",
+    "options": {
+      "A": "<style src=\"tema.css\"></style>",
+      "B": "<link rel=\"stylesheet\" href=\"tema.css\">",
+      "C": "<script src=\"tema.css\"></script>",
+      "D": "<a href=\"tema.css\">Estilo</a>"
+    },
+    "answer": "B",
+    "explanation": "Uma folha de estilos externa é ligada através de link com rel=\"stylesheet\" e o caminho em href.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "css-03",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Que cor terá o texto considerando estas regras, sem outros estilos aplicáveis?",
+    "code": "p { color: red; }\n#titulo { color: green; }\n.destaque { color: blue; }\n\n<p id=\"titulo\" class=\"destaque\">Matéria</p>",
+    "options": {
+      "A": "Azul.",
+      "B": "Vermelha.",
+      "C": "Verde.",
+      "D": "A cor predefinida do navegador."
+    },
+    "answer": "C",
+    "explanation": "O seletor de ID prevalece sobre os seletores de classe e de tipo por ter maior especificidade.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "css-04",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Que seletor aplicarias a todos os elementos da classe aviso?",
+    "options": {
+      "A": "#aviso",
+      "B": "aviso",
+      "C": ":aviso",
+      "D": ".aviso"
+    },
+    "answer": "D",
+    "explanation": "O ponto prefixa um seletor de classe. O cardinal prefixa um seletor de ID.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": "css-05",
+    "topic": "css",
+    "difficulty": "dificil",
+    "type": "pratica",
+    "prompt": "Que seletor atinge os li filhos diretos dos ul que são filhos diretos de .menu?",
+    "options": {
+      "A": ".menu > ul > li",
+      "B": ".menu > ul li",
+      "C": ".menu ul > li",
+      "D": ".menu > li > ul"
+    },
+    "answer": "A",
+    "explanation": "O combinador > exige uma relação direta de pai para filho em cada um dos dois passos.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "css-06",
+    "topic": "css",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Que parte do modelo de caixa fica imediatamente no exterior da borda?",
+    "options": {
+      "A": "O preenchimento.",
+      "B": "A margem.",
+      "C": "O conteúdo.",
+      "D": "A largura do conteúdo."
+    },
+    "answer": "B",
+    "explanation": "A margem circunda a borda. Entre a borda e o conteúdo fica o preenchimento.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "id": "css-07",
+    "topic": "css",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Qual é a largura exterior incluindo a borda e excluindo as margens?",
+    "code": ".caixa {\n  box-sizing: content-box;\n  width: 120px; padding: 5px;\n  border: 2px solid; margin: 7px;\n}",
+    "options": {
+      "A": "120 px",
+      "B": "127 px",
+      "C": "134 px",
+      "D": "148 px"
+    },
+    "answer": "C",
+    "explanation": "Com content-box, width mede o conteúdo. Soma-se 120 + 2 × 5 + 2 × 2 = 134 px.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "css-08",
+    "topic": "css",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Com a regra apresentada, quanto espaço sobra para a largura do conteúdo?",
+    "code": ".caixa { box-sizing: border-box; width: 100px;\n  padding: 10px; border: 2px solid; }",
+    "options": {
+      "A": "100 px",
+      "B": "88 px",
+      "C": "124 px",
+      "D": "76 px"
+    },
+    "answer": "D",
+    "explanation": "Com border-box, a largura já inclui o preenchimento e a borda. Subtraem-se 2 × 10 e 2 × 2 a 100 px.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "css-09",
+    "topic": "css",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Qual é o tamanho de 1rem quando a fonte do elemento raiz tem 18 px e a do elemento atual tem 12 px?",
+    "options": {
+      "A": "18 px",
+      "B": "12 px",
+      "C": "30 px",
+      "D": "1 px"
+    },
+    "answer": "A",
+    "explanation": "rem é relativo ao tamanho da fonte do elemento raiz.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "css-10",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Que declaração combina as bordas adjacentes de uma tabela em bordas partilhadas?",
+    "options": {
+      "A": "border: none;",
+      "B": "border-collapse: collapse;",
+      "C": "padding: 0;",
+      "D": "margin: 0;"
+    },
+    "answer": "B",
+    "explanation": "border-collapse: collapse combina as bordas adjacentes. Remover as bordas teria um efeito visual diferente.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "css-11",
+    "topic": "css",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Como é classificado o Flexbox na aula?",
+    "options": {
+      "A": "Um modelo de disposição sempre bidimensional.",
+      "B": "Um mecanismo de carregamento de folhas de estilos.",
+      "C": "Um modelo de disposição unidimensional.",
+      "D": "Uma propriedade exclusiva de tabelas."
+    },
+    "answer": "C",
+    "explanation": "O Flexbox organiza os itens ao longo de um eixo principal, que pode ser uma linha ou uma coluna.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 19
+      }
+    ]
+  },
+  {
+    "id": "css-12",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Qual é o eixo principal deste contentor Flexbox?",
+    "code": ".itens { display: flex; flex-direction: column; }",
+    "options": {
+      "A": "Horizontal.",
+      "B": "Diagonal.",
+      "C": "Depende sempre de align-items.",
+      "D": "Vertical."
+    },
+    "answer": "D",
+    "explanation": "Em um documento com modo de escrita horizontal, flex-direction: column coloca o eixo principal na vertical.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 23
+      }
+    ]
+  },
+  {
+    "id": "css-13",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Qual propriedade permite passar itens Flexbox para outra linha quando falta espaço na linha?",
+    "options": {
+      "A": "flex-wrap: wrap;",
+      "B": "flex-direction: row;",
+      "C": "order: 1;",
+      "D": "flex-basis: auto;"
+    },
+    "answer": "A",
+    "explanation": "wrap permite que o contentor distribua os itens por várias linhas. nowrap mantém-nos numa só linha.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 24
+      }
+    ]
+  },
+  {
+    "id": "css-14",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "teoria",
+    "prompt": "Que par de propriedades pode ser abreviado com flex-flow?",
+    "options": {
+      "A": "flex-grow e flex-shrink",
+      "B": "flex-direction e flex-wrap",
+      "C": "justify-content e align-items",
+      "D": "flex-basis e order"
+    },
+    "answer": "B",
+    "explanation": "flex-flow combina a orientação do eixo principal e a configuração da quebra em novas linhas.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 25
+      }
+    ]
+  },
+  {
+    "id": "css-15",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Qual propriedade, aplicada a um item flexível, altera a sua posição visual em relação aos itens irmãos?",
+    "options": {
+      "A": "align-content",
+      "B": "flex-wrap",
+      "C": "order",
+      "D": "flex-basis"
+    },
+    "answer": "C",
+    "explanation": "order muda a ordem visual de um item no contentor flexível.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 26
+      }
+    ]
+  },
+  {
+    "id": "css-16",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "teoria",
+    "prompt": "O que define flex-basis num item Flexbox?",
+    "options": {
+      "A": "O alinhamento no eixo secundário.",
+      "B": "O número de itens por linha.",
+      "C": "A cor de fundo do contentor.",
+      "D": "O tamanho de base no eixo principal."
+    },
+    "answer": "D",
+    "explanation": "flex-basis fornece a dimensão inicial do item ao longo do eixo principal antes da redistribuição do espaço.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 27
+      }
+    ]
+  },
+  {
+    "id": "css-17",
+    "topic": "css",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Dois itens com base de 100 px ficam num contentor com 300 px de espaço, sem margens nem limites. Com flex-grow 1 e 3, qual a largura final do segundo?",
+    "options": {
+      "A": "175 px",
+      "B": "125 px",
+      "C": "150 px",
+      "D": "225 px"
+    },
+    "answer": "A",
+    "explanation": "Sobram 100 px, distribuídos em quatro partes. O segundo item recebe três partes, ou 75 px, além dos 100 px de base.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 30
+      }
+    ]
+  },
+  {
+    "id": "css-18",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "teoria",
+    "prompt": "Quando o tamanho conjunto dos itens excede o espaço disponível, que propriedade controla a sua capacidade de encolher?",
+    "options": {
+      "A": "flex-grow",
+      "B": "flex-shrink",
+      "C": "justify-content",
+      "D": "align-self"
+    },
+    "answer": "B",
+    "explanation": "flex-shrink entra em jogo quando é necessário reduzir o tamanho dos itens para caberem no contentor.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 31
+      }
+    ]
+  },
+  {
+    "id": "css-19",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Que propriedade distribui o espaço livre entre itens no eixo principal?",
+    "options": {
+      "A": "align-items",
+      "B": "align-self",
+      "C": "justify-content",
+      "D": "align-content"
+    },
+    "answer": "C",
+    "explanation": "justify-content regula a distribuição e o alinhamento dos itens ao longo do eixo principal.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 34
+      }
+    ]
+  },
+  {
+    "id": "css-20",
+    "topic": "css",
+    "difficulty": "dificil",
+    "type": "pratica",
+    "prompt": "Num contentor Flexbox com align-items: center, como colocas apenas um dos itens no final do eixo transversal?",
+    "options": {
+      "A": "Aplicas justify-content: flex-end ao item.",
+      "B": "Aplicas align-content: flex-end ao contentor.",
+      "C": "Aplicas flex-direction: column ao item.",
+      "D": "Aplicas align-self: flex-end ao item."
+    },
+    "answer": "D",
+    "explanation": "align-self permite que um único item substitua o valor de align-items no eixo transversal.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 40
+      }
+    ]
+  },
+  {
+    "id": "css-21",
+    "topic": "css",
+    "difficulty": "dificil",
+    "type": "pratica",
+    "prompt": "Há várias linhas Flexbox e espaço livre transversal. Que propriedade posiciona as linhas entre si?",
+    "options": {
+      "A": "align-content",
+      "B": "align-self",
+      "C": "justify-content",
+      "D": "order"
+    },
+    "answer": "A",
+    "explanation": "align-content distribui as linhas no eixo transversal quando há espaço e a disposição tem várias linhas.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 43
+      }
+    ]
+  },
+  {
+    "id": "css-22",
+    "topic": "css",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Qual é a vantagem do Grid destacada na aula?",
+    "options": {
+      "A": "Só permite alinhar os itens numa coluna.",
+      "B": "Permite organizar o layout por linhas e colunas em simultâneo.",
+      "C": "Transforma elementos HTML em tabelas semânticas.",
+      "D": "Dispensa a definição de regras CSS."
+    },
+    "answer": "B",
+    "explanation": "CSS Grid é um sistema de layout bidimensional com controlo de linhas e colunas.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 46
+      }
+    ]
+  },
+  {
+    "id": "css-23",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Num contentor de 700 px com estas duas colunas e sem outras restrições, que largura tem a segunda coluna?",
+    "code": ".layout { display: grid; grid-template-columns: 200px 1fr; gap: 20px; }",
+    "options": {
+      "A": "500 px",
+      "B": "680 px",
+      "C": "480 px",
+      "D": "200 px"
+    },
+    "answer": "C",
+    "explanation": "A primeira coluna e o intervalo ocupam 220 px. A unidade 1fr recebe os 480 px restantes.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 48
+      }
+    ]
+  },
+  {
+    "id": "css-24",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Que par usarias para definir uma área chamada topo no contentor e colocar nela um item Grid?",
+    "options": {
+      "A": "grid-area no contentor e grid-template-areas no item.",
+      "B": "align-items no contentor e order no item.",
+      "C": "grid-template-columns no item e gap no contentor.",
+      "D": "grid-template-areas no contentor e grid-area no item."
+    },
+    "answer": "D",
+    "explanation": "As áreas têm nome no esquema do contentor e cada item é colocado na área que indica com grid-area.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 47
+      }
+    ]
+  },
+  {
+    "id": "css-25",
+    "topic": "css",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Que layout se aplica a uma janela com 600 px de largura?",
+    "code": ".grelha { display: grid; grid-template-columns: 1fr; }\n@media (min-width: 768px) {\n  .grelha { grid-template-columns: repeat(3, 1fr); }\n}",
+    "options": {
+      "A": "Uma coluna.",
+      "B": "Três colunas.",
+      "C": "Duas colunas.",
+      "D": "Nenhuma coluna definida."
+    },
+    "answer": "A",
+    "explanation": "A regra base aplica-se. A media query só entra em vigor a partir de 768 px.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 49
+      }
+    ]
+  },
+  {
+    "id": "css-26",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Qual declaração reutiliza a propriedade personalizada --marca como cor de fundo?",
+    "options": {
+      "A": "background: --marca;",
+      "B": "background: var(--marca);",
+      "C": "background: attr(--marca);",
+      "D": "background: :root(--marca);"
+    },
+    "answer": "B",
+    "explanation": "var() lê o valor de uma propriedade personalizada no contexto em que a declaração é aplicada.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 50
+      }
+    ]
+  },
+  {
+    "id": "css-27",
+    "topic": "css",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Com estas regras, o que acontece quando o ponteiro entra sobre o botão?",
+    "code": "button { background: red; transition: background 0.5s; }\nbutton:hover { background: blue; }",
+    "options": {
+      "A": "A cor de fundo muda para azul após uma pausa de 0,5 s.",
+      "B": "A cor do texto muda gradualmente para azul.",
+      "C": "A cor de fundo muda gradualmente para azul durante 0,5 s.",
+      "D": "A largura passa a variar durante 0,5 s."
+    },
+    "answer": "C",
+    "explanation": "A mudança de background introduzida por :hover é interpolada ao longo da duração da transição.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 4
+      }
+    ]
+  }
+]

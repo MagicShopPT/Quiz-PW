@@ -1,0 +1,424 @@
+[
+  {
+    "id": "react-01",
+    "topic": "react",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "De que forma a aula caracteriza o React?",
+    "options": {
+      "A": "Uma biblioteca JavaScript para criar interfaces de utilizador.",
+      "B": "Um servidor HTTP nativo.",
+      "C": "Uma linguagem que substitui JavaScript.",
+      "D": "Um motor de base de dados."
+    },
+    "answer": "A",
+    "explanation": "O React é apresentado como uma biblioteca que organiza a interface em componentes.",
+    "sources": [
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "react-02",
+    "topic": "react",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Que ligação existe entre index.html e main.jsx no projeto apresentado?",
+    "options": {
+      "A": "main.jsx disponibiliza o elemento root e index.html declara o componente App.",
+      "B": "index.html disponibiliza o elemento root e main.jsx monta a aplicação nesse elemento.",
+      "C": "index.html define as props de todos os componentes e main.jsx instala dependências.",
+      "D": "main.jsx só altera o título e a interface é escrita inteiramente em HTML."
+    },
+    "answer": "B",
+    "explanation": "O HTML fornece o ponto de montagem. O ficheiro de entrada encontra esse elemento e renderiza a aplicação.",
+    "sources": [
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 6
+      },
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "react-03",
+    "topic": "react",
+    "difficulty": "facil",
+    "type": "pratica",
+    "prompt": "Que nome de função segue a convenção necessária para a usar como componente próprio em JSX?",
+    "options": {
+      "A": "painelEstudo",
+      "B": "painel",
+      "C": "PainelEstudo",
+      "D": "section"
+    },
+    "answer": "C",
+    "explanation": "Os nomes dos componentes próprios começam por uma maiúscula. Os nomes de etiquetas nativas começam por minúscula.",
+    "sources": [
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "id": "react-04",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Que sintaxe apresenta o resultado de uma expressão JavaScript dentro de um parágrafo JSX?",
+    "options": {
+      "A": "<p>2 + 3</p>",
+      "B": "<p>(2 + 3)</p>",
+      "C": "<p>[2 + 3]</p>",
+      "D": "<p>{2 + 3}</p>"
+    },
+    "answer": "D",
+    "explanation": "Em JSX, as chavetas delimitam expressões JavaScript. Aqui o resultado apresentado é 5.",
+    "sources": [
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "react-05",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Queres devolver dois parágrafos irmãos sem acrescentar um elemento HTML ao DOM. Que estrutura JSX usas?",
+    "options": {
+      "A": "<><p>Um</p><p>Dois</p></>",
+      "B": "<p>Um</p><p>Dois</p> sem elemento exterior",
+      "C": "<div><p>Um</p><p>Dois</p></div>",
+      "D": "<p>Um</p></><p>Dois</p>"
+    },
+    "answer": "A",
+    "explanation": "Um fragmento é uma raiz JSX válida que agrupa os filhos sem acrescentar uma div ao DOM.",
+    "sources": [
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "react-06",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Qual das opções é um elemento JSX válido para apresentar uma imagem sem filhos?",
+    "options": {
+      "A": "<img src=\"logo.png\" alt=\"Logótipo\">",
+      "B": "<img src=\"logo.png\" alt=\"Logótipo\" />",
+      "C": "<img src=\"logo.png\" alt=\"Logótipo\" /><img>",
+      "D": "</img src=\"logo.png\" alt=\"Logótipo\">"
+    },
+    "answer": "B",
+    "explanation": "As etiquetas JSX precisam de ser fechadas. Um elemento sem filhos pode usar a forma de fecho />.",
+    "sources": [
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "react-07",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Que valor recebe props.idade na chamada apresentada?",
+    "code": "<Perfil idade={18 + 4} />",
+    "options": {
+      "A": "A cadeia \"18 + 4\".",
+      "B": "O número 18.",
+      "C": "O número 22.",
+      "D": "undefined."
+    },
+    "answer": "C",
+    "explanation": "As chavetas fazem avaliar a soma antes de passar o valor ao componente filho.",
+    "sources": [
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 14
+      },
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": "react-08",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "O componente filho recebe uma prop titulo. Como deve pedir uma alteração de um valor que pertence ao pai?",
+    "options": {
+      "A": "Atribuindo o novo título diretamente à propriedade de props.",
+      "B": "Alterando a variável local que guarda a prop durante o render.",
+      "C": "Mudando o valor da prop com document.getElementById.",
+      "D": "Chamando uma função passada pelo pai que trata da atualização."
+    },
+    "answer": "D",
+    "explanation": "O filho deve tratar props como só de leitura. Uma função recebida por props permite ao pai atualizar o seu próprio estado. A aula 05 exemplifica a passagem de funções.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 3
+      },
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 14
+      },
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "react-09",
+    "topic": "react",
+    "difficulty": "facil",
+    "type": "codigo",
+    "prompt": "O que representam total e setTotal?",
+    "code": "const [total, setTotal] = useState(0);",
+    "options": {
+      "A": "O valor de estado inicializado a 0 e a função que o atualiza.",
+      "B": "Uma prop do pai e o nome do componente filho.",
+      "C": "Dois valores que começam a 0.",
+      "D": "O valor anterior e o valor seguinte já calculado."
+    },
+    "answer": "A",
+    "explanation": "useState devolve o valor de estado da renderização atual e uma função de atualização.",
+    "sources": [
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "react-10",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Qual JSX deixa o incremento para o momento do clique?",
+    "options": {
+      "A": "<button onClick={setTotal(total + 1)}>Mais</button>",
+      "B": "<button onClick={() => setTotal(total + 1)}>Mais</button>",
+      "C": "<button onClick=\"setTotal(total + 1)\">Mais</button>",
+      "D": "<button onClick={total + 1}>Mais</button>"
+    },
+    "answer": "B",
+    "explanation": "onClick espera uma função. A função de seta adia a chamada de setTotal até ao evento.",
+    "sources": [
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "react-11",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Se total valer 7, que texto mostra o componente filho?",
+    "code": "function Visor(props) { return <div>{props.counter}</div>; }\n// No componente pai:\n<Visor counter={total} />",
+    "options": {
+      "A": "0",
+      "B": "\"total\"",
+      "C": "7",
+      "D": "undefined"
+    },
+    "answer": "C",
+    "explanation": "O pai passa o valor de total na prop counter e o filho usa essa prop no JSX.",
+    "sources": [
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 8
+      },
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "id": "react-12",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Uma lista permite eliminar e reordenar itens. Que key é mais adequada se cada nota tem um id persistente e único?",
+    "options": {
+      "A": "key={Math.random()}",
+      "B": "key={0}",
+      "C": "key={nota.important}",
+      "D": "key={nota.id}"
+    },
+    "answer": "D",
+    "explanation": "O ID mantém a identidade do item entre renderizações mesmo quando a posição na lista muda.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 2
+      },
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "react-13",
+    "topic": "react",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Neste campo controlado, que instrução deve ir em X para que o texto acompanhe a escrita?",
+    "code": "const [texto, setTexto] = useState(\"\");\n<input value={texto} onChange={e => { X; }} />",
+    "options": {
+      "A": "setTexto(e.target.value)",
+      "B": "setTexto(e.target.name)",
+      "C": "texto = e.target.value",
+      "D": "setTexto(texto)"
+    },
+    "answer": "A",
+    "explanation": "value é derivado do estado. O manipulador deve copiar para o estado o novo valor do campo em e.target.value.",
+    "sources": [
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 7
+      },
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 8
+      },
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "react-14",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Que chamada impede a ação predefinida do formulário para acrescentar a nota na interface?",
+    "options": {
+      "A": "event.stopPropagation()",
+      "B": "event.preventDefault()",
+      "C": "event.target.value()",
+      "D": "event.submit()"
+    },
+    "answer": "B",
+    "explanation": "O cancelamento da ação predefinida permite tratar a submissão no código sem navegar ou recarregar a página.",
+    "sources": [
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "react-15",
+    "topic": "react",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Com a lista apresentada, que valores passam para o estado após a chamada?",
+    "code": "const notas = [\"A\", \"B\"];\nsetNotas(notas.concat(\"C\"));",
+    "options": {
+      "A": "[\"C\", \"A\", \"B\"]",
+      "B": "[\"C\"]",
+      "C": "[\"A\", \"B\", \"C\"]",
+      "D": "[\"A\", \"B\"]"
+    },
+    "answer": "C",
+    "explanation": "concat cria um novo array com os valores existentes seguidos dos valores acrescentados.",
+    "sources": [
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "react-16",
+    "topic": "react",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Quais as notas incluídas em visiveis quando mostrarTodas é false?",
+    "code": "const visiveis = mostrarTodas ? notas : notas.filter(n => n.importante);",
+    "options": {
+      "A": "Todas as notas do array.",
+      "B": "Apenas as notas com importante igual a false.",
+      "C": "Nenhuma nota, independentemente do array.",
+      "D": "Apenas as notas cujo campo importante tem valor verdadeiro."
+    },
+    "answer": "D",
+    "explanation": "A condição falsa escolhe o ramo filter. A função de teste conserva as notas marcadas como importantes.",
+    "sources": [
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "id": "react-17",
+    "topic": "react",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Num cenário com uma montagem normal sem verificações extra do Strict Mode, quando corre este efeito?",
+    "code": "useEffect(() => { carregarNotas(); }, []);",
+    "options": {
+      "A": "Após a montagem, sem voltar a correr por atualizações de estado.",
+      "B": "Após todas as renderizações, incluindo mudanças do estado.",
+      "C": "Antes de o componente ser renderizado pela primeira vez.",
+      "D": "Só quando o componente é desmontado."
+    },
+    "answer": "A",
+    "explanation": "O array vazio indica que o efeito não depende de valores reativos que o disparem novamente durante a montagem atual.",
+    "sources": [
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 14
+      },
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "react-18",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Que propriedade da resposta Axios é passada para o estado no exemplo de carregamento?",
+    "code": "axios.get(\"/notas\").then(resposta => setNotas(X));",
+    "options": {
+      "A": "resposta.status",
+      "B": "resposta.data",
+      "C": "resposta.headers",
+      "D": "O objeto resposta inteiro."
+    },
+    "answer": "B",
+    "explanation": "O exemplo atualiza a lista com o corpo da resposta exposto por Axios em data.",
+    "sources": [
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 14
+      }
+    ]
+  }
+]

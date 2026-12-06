@@ -1,0 +1,54 @@
+{
+  "aula01.pdf": {
+    "pages": 14,
+    "sha256": "0e4a0d1465abbe6f6b4e8aaa868f3b6f50fde4c072841249b1d89f3cbe9e6b20"
+  },
+  "aula01a_apres.pdf": {
+    "pages": 11,
+    "sha256": "369a96fe342f83ca9ed714b232a9ef09659b75178535328bfbf95b09ecd5b5c1"
+  },
+  "aula01b_HTML.pdf": {
+    "pages": 17,
+    "sha256": "4ddd5780286e05ba908fad27c4f8acc1835f22f10de44955b3a4c95119e175a3"
+  },
+  "aula02_css.pdf": {
+    "pages": 50,
+    "sha256": "6289fa4f4dd87abbeb82a5e790196d9fffd92328e305c378a7401782bca732e5"
+  },
+  "aula03_IntJS.pdf": {
+    "pages": 42,
+    "sha256": "2fbaf3dddb444c9c91a8752308908eb9253ed80e7e4d286cd6671e140e864729"
+  },
+  "aula03b_DOM.pdf": {
+    "pages": 35,
+    "sha256": "9dceb411f070c7ebc5cd3f209faabef9972184362070510f95039e4f9ae05a05"
+  },
+  "aula04_React_Intro.pdf": {
+    "pages": 16,
+    "sha256": "caefc3d74f1d64c826fb58fef6f5f6b9f303bf18c210d2657340fbbb8f1a3c7e"
+  },
+  "aula05_React.pdf": {
+    "pages": 11,
+    "sha256": "0fb3a5ddac03a3cddda8368904cf97e2917915c046a75ee60ea8147527c6b7ec"
+  },
+  "aula06_React_cont.pdf": {
+    "pages": 14,
+    "sha256": "4c649238aa8bd2095be7c481d21501f83bd8696fef746556b59cb572188ab326"
+  },
+  "aula07_NodeIntrod.pdf": {
+    "pages": 25,
+    "sha256": "4cecd1ddcfe338555b8209727d83db1babe5392f59ecbbc2db45e44f73e7a60a"
+  },
+  "aula08_Node_cont.pdf": {
+    "pages": 19,
+    "sha256": "90c4bbc99cb51f5e547667901c9faa54857a4d3ea18be5bd91b51b29e9d6171e"
+  },
+  "Enunciado_Modulo01_HTML.pdf": {
+    "pages": 6,
+    "sha256": "1c7e623cb47d6c7d23b3e38d8d34e01d69380451b7e302657a0dbf16e07884ce"
+  },
+  "Ficha1_PW26.pdf": {
+    "pages": 5,
+    "sha256": "19f4311924b6abe653fee7c64f026b68be64ba780ecbc0d9bee6e73ddbfdc641"
+  }
+}

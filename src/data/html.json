@@ -1,0 +1,346 @@
+[
+  {
+    "id": "html-01",
+    "topic": "html",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Que declaração inicial ativa o modo de normas HTML no navegador?",
+    "options": {
+      "A": "<!DOCTYPE html>",
+      "B": "<html lang=\"pt-PT\">",
+      "C": "<meta charset=\"UTF-8\">",
+      "D": "<head>"
+    },
+    "answer": "A",
+    "explanation": "O DOCTYPE do HTML5 informa o navegador de que deve usar o modo de normas.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "id": "html-02",
+    "topic": "html",
+    "difficulty": "facil",
+    "type": "pratica",
+    "prompt": "Em que elemento do documento colocarias os metadados de codificação?",
+    "options": {
+      "A": "<body>",
+      "B": "<head>",
+      "C": "<main>",
+      "D": "<footer>"
+    },
+    "answer": "B",
+    "explanation": "O elemento head contém metadados como a codificação, o título e a configuração da área visível.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "id": "html-03",
+    "topic": "html",
+    "difficulty": "facil",
+    "type": "pratica",
+    "prompt": "Qual elemento é adequado para agrupar os principais links de navegação?",
+    "options": {
+      "A": "<aside>",
+      "B": "<article>",
+      "C": "<nav>",
+      "D": "<footer>"
+    },
+    "answer": "C",
+    "explanation": "O elemento nav identifica semanticamente um bloco de navegação.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "id": "html-04",
+    "topic": "html",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Num blogue, que elemento usarias para marcar cada publicação independente dentro do conteúdo principal?",
+    "options": {
+      "A": "<main>",
+      "B": "<nav>",
+      "C": "<head>",
+      "D": "<article>"
+    },
+    "answer": "D",
+    "explanation": "No exemplo da aula, main envolve o conteúdo principal e article demarca cada publicação.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 10
+      }
+    ]
+  },
+  {
+    "id": "html-05",
+    "topic": "html",
+    "difficulty": "facil",
+    "type": "codigo",
+    "prompt": "Qual é a etiqueta HTML que representa o nível de título mais baixo?",
+    "options": {
+      "A": "<h6>",
+      "B": "<h1>",
+      "C": "<h3>",
+      "D": "<p>"
+    },
+    "answer": "A",
+    "explanation": "A hierarquia de títulos vai de h1, o mais alto, a h6, o mais baixo.",
+    "sources": [
+      {
+        "pdf": "aula01b_HTML.pdf",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "id": "html-06",
+    "topic": "html",
+    "difficulty": "facil",
+    "type": "pratica",
+    "prompt": "Que estrutura escolherias para instruções cuja ordem dos passos é significativa?",
+    "options": {
+      "A": "<ul> com um <li> por passo.",
+      "B": "<ol> com um <li> por passo.",
+      "C": "<ol> com um <td> por passo.",
+      "D": "<nav> com um <label> por passo."
+    },
+    "answer": "B",
+    "explanation": "Uma lista ordenada usa ol e representa cada item com li.",
+    "sources": [
+      {
+        "pdf": "aula01b_HTML.pdf",
+        "page": 10
+      }
+    ]
+  },
+  {
+    "id": "html-07",
+    "topic": "html",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Que atributo da imagem transporta a descrição textual?",
+    "options": {
+      "A": "src",
+      "B": "width",
+      "C": "alt",
+      "D": "href"
+    },
+    "answer": "C",
+    "explanation": "alt fornece o texto alternativo. src indica o recurso da imagem.",
+    "sources": [
+      {
+        "pdf": "aula01b_HTML.pdf",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "html-08",
+    "topic": "html",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Ao preencher uma linha de dados desta tabela, que etiquetas deves usar no lugar de X?",
+    "code": "<tbody>\n  <tr><X>Coimbra</X></tr>\n</tbody>",
+    "options": {
+      "A": "<th> e </th>",
+      "B": "<thead> e </thead>",
+      "C": "<tbody> e </tbody>",
+      "D": "<td> e </td>"
+    },
+    "answer": "D",
+    "explanation": "td representa uma célula de dados. th representa uma célula de cabeçalho e tr representa uma linha.",
+    "sources": [
+      {
+        "pdf": "aula01b_HTML.pdf",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "id": "html-09",
+    "topic": "html",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "O perfil tem uma secção com id=\"projetos\". Que valor de href cria uma hiperligação interna para ela?",
+    "options": {
+      "A": "#projetos",
+      "B": ".projetos",
+      "C": "?projetos",
+      "D": "/projetos"
+    },
+    "answer": "A",
+    "explanation": "O cardinal no início identifica um fragmento do documento atual. O texto a seguir deve corresponder ao id do destino.",
+    "sources": [
+      {
+        "pdf": "Enunciado_Modulo01_HTML.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "html-10",
+    "topic": "html",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Que identificador deve substituir X para associar a etiqueta ao campo?",
+    "code": "<label for=\"X\">E-mail</label>\n<input id=\"correio\" name=\"contacto\" type=\"email\" required>",
+    "options": {
+      "A": "email",
+      "B": "correio",
+      "C": "contacto",
+      "D": "required"
+    },
+    "answer": "B",
+    "explanation": "O atributo for de label deve corresponder ao id do input. name identifica o campo nos dados enviados.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "html-11",
+    "topic": "html",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Onde seguem os dados deste formulário quando o utilizador o submete normalmente?",
+    "code": "<form action=\"/contacto\" method=\"POST\">\n  <input name=\"mensagem\" required>\n  <button type=\"submit\">Enviar</button>\n</form>",
+    "options": {
+      "A": "Na cadeia de consulta construída a partir do campo.",
+      "B": "No cabeçalho Content-Type.",
+      "C": "No corpo do pedido.",
+      "D": "No fragmento # da URL."
+    },
+    "answer": "C",
+    "explanation": "Com POST, os valores do formulário seguem no corpo do pedido. Com GET, são incluídos na consulta.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "html-12",
+    "topic": "html",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Que combinação assegura, por validação HTML nativa, um e-mail de preenchimento obrigatório?",
+    "options": {
+      "A": "type=\"text\" e placeholder=\"Email\"",
+      "B": "type=\"email\" e maxlength=\"200\"",
+      "C": "type=\"text\" e name=\"email\"",
+      "D": "type=\"email\" e required"
+    },
+    "answer": "D",
+    "explanation": "type=\"email\" valida o formato quando existe um valor e required impede o envio do campo vazio.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "html-13",
+    "topic": "html",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Qual dos valores passa as restrições HTML deste campo?",
+    "code": "<input type=\"number\" min=\"3\" max=\"9\" required>",
+    "options": {
+      "A": "7",
+      "B": "2",
+      "C": "10",
+      "D": "Um campo vazio."
+    },
+    "answer": "A",
+    "explanation": "required exige preenchimento e o intervalo permitido vai de 3 a 9, inclusive.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "html-14",
+    "topic": "html",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Como deves configurar dois botões de opção para que escolher um desmarque o outro no mesmo formulário?",
+    "options": {
+      "A": "Diferentes name e o mesmo value.",
+      "B": "Mesmo name e valores value diferentes.",
+      "C": "Mesmo id e diferentes name.",
+      "D": "Mesmo placeholder e diferentes name."
+    },
+    "answer": "B",
+    "explanation": "O name comum agrupa os botões radio. Cada value permite identificar a opção submetida.",
+    "sources": [
+      {
+        "pdf": "aula01b_HTML.pdf",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": "html-15",
+    "topic": "html",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Num formulário de contacto sem JavaScript, que elemento escolherias para escrever uma mensagem com várias linhas?",
+    "options": {
+      "A": "<input type=\"email\">",
+      "B": "<select>",
+      "C": "<textarea>",
+      "D": "<input type=\"checkbox\">"
+    },
+    "answer": "C",
+    "explanation": "textarea permite introduzir várias linhas. O exemplo de formulário da aula01 também o usa para a mensagem.",
+    "sources": [
+      {
+        "pdf": "Enunciado_Modulo01_HTML.pdf",
+        "page": 5
+      },
+      {
+        "pdf": "aula01.pdf",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "html-16",
+    "topic": "html",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Que opção representa corretamente uma imagem como elemento vazio em HTML5?",
+    "options": {
+      "A": "<img src=\"logo.png\">Logótipo</img>",
+      "B": "<image src=\"logo.png\" alt=\"Logótipo\"></image>",
+      "C": "<img>logo.png</img>",
+      "D": "<img src=\"logo.png\" alt=\"Logótipo\">"
+    },
+    "answer": "D",
+    "explanation": "img é um elemento vazio. O caminho e o texto alternativo são fornecidos por atributos e não por conteúdo entre etiquetas.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 2
+      }
+    ]
+  }
+]

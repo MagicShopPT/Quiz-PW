@@ -1,0 +1,546 @@
+[
+  {
+    "id": "backend-01",
+    "topic": "backend",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Que motor JavaScript é utilizado pelo Node.js?",
+    "options": {
+      "A": "SpiderMonkey",
+      "B": "Java Virtual Machine",
+      "C": "V8",
+      "D": "SQLite"
+    },
+    "answer": "C",
+    "explanation": "O Node.js executa JavaScript no motor V8.",
+    "sources": [
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "backend-02",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "teoria",
+    "prompt": "Que mecanismo coordena a execução dos callbacks quando operações assíncronas terminam?",
+    "options": {
+      "A": "O seletor DNS.",
+      "B": "A árvore DOM.",
+      "C": "A validação do formulário.",
+      "D": "O ciclo de eventos."
+    },
+    "answer": "D",
+    "explanation": "O ciclo de eventos permite que sejam tratados callbacks de operações concluídas sem esperar por cada operação de entrada e saída na execução principal.",
+    "sources": [
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "backend-03",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "teoria",
+    "prompt": "Qual tipo de trabalho tira partido, de forma mais direta, da entrada e saída não bloqueante?",
+    "options": {
+      "A": "Atender muitos pedidos com esperas por operações de rede.",
+      "B": "Multiplicar matrizes grandes em paralelo no mesmo fio de JavaScript.",
+      "C": "Bloquear a execução enquanto um ficheiro grande é lido de forma síncrona.",
+      "D": "Fazer toda a computação intensiva dentro de um único callback longo."
+    },
+    "answer": "A",
+    "explanation": "A entrada e saída assíncrona permite sobrepor esperas. Computação intensiva no fio principal bloqueia o ciclo de eventos durante esse trabalho.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 2
+      },
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "backend-04",
+    "topic": "backend",
+    "difficulty": "facil",
+    "type": "pratica",
+    "prompt": "Qual comando inicializa um projeto npm aceitando os valores predefinidos?",
+    "options": {
+      "A": "node start --yes",
+      "B": "npm init --yes",
+      "C": "npm install --yes",
+      "D": "node --watch --yes"
+    },
+    "answer": "B",
+    "explanation": "npm init inicializa o package.json. A opção --yes aceita as respostas predefinidas.",
+    "sources": [
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "backend-05",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Ao executar npm start com este package.json, que comando é executado?",
+    "code": "{\"scripts\": {\"start\": \"node servidor.js\"}}",
+    "options": {
+      "A": "node start",
+      "B": "npm install servidor.js",
+      "C": "node servidor.js",
+      "D": "npm init servidor.js"
+    },
+    "answer": "C",
+    "explanation": "npm start executa o comando configurado na propriedade start de scripts.",
+    "sources": [
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 7
+      },
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "id": "backend-06",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "O que indica PORT neste exemplo de servidor HTTP nativo?",
+    "code": "const servidor = http.createServer((req, res) => res.end(\"OK\"));\nservidor.listen(PORT);",
+    "options": {
+      "A": "O código de estado enviado em todas as respostas.",
+      "B": "O número máximo de clientes simultâneos.",
+      "C": "A versão do protocolo HTTP.",
+      "D": "O porto local em que o servidor começa a escutar."
+    },
+    "answer": "D",
+    "explanation": "listen configura o porto em que o servidor aguarda ligações. O estado da resposta é definido separadamente.",
+    "sources": [
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 10
+      }
+    ]
+  },
+  {
+    "id": "backend-07",
+    "topic": "backend",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Que papel desempenha o Express no exemplo da aula?",
+    "options": {
+      "A": "É uma framework para Node.js que simplifica a criação de servidores e rotas.",
+      "B": "É o motor usado pelo Node.js para executar JavaScript.",
+      "C": "É um compilador de JSX.",
+      "D": "É um motor SQL que guarda dados num ficheiro."
+    },
+    "answer": "A",
+    "explanation": "Express complementa Node.js com funcionalidades de encaminhamento, pedidos, respostas e middleware.",
+    "sources": [
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "backend-08",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Que comando permite que o Node volte a arrancar o ficheiro quando o código muda, conforme o exemplo?",
+    "options": {
+      "A": "node --listen index.js",
+      "B": "node --watch index.js",
+      "C": "npm init index.js",
+      "D": "node index.js --once"
+    },
+    "answer": "B",
+    "explanation": "O exemplo define um script de desenvolvimento com node --watch para evitar reiniciar manualmente após alterações.",
+    "sources": [
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": "backend-09",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Qual pedido é adequado para criar uma nota quando o servidor vai escolher o seu novo identificador?",
+    "options": {
+      "A": "GET /api/notas",
+      "B": "DELETE /api/notas",
+      "C": "POST /api/notas",
+      "D": "PATCH /api/notas/15"
+    },
+    "answer": "C",
+    "explanation": "POST sobre a coleção é adequado quando o servidor cria o recurso e atribui o identificador.",
+    "sources": [
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 21
+      }
+    ]
+  },
+  {
+    "id": "backend-10",
+    "topic": "backend",
+    "difficulty": "dificil",
+    "type": "pratica",
+    "prompt": "Pretende-se alterar só o título da nota 15, preservando o conteúdo. Qual pedido expressa uma alteração parcial em REST?",
+    "options": {
+      "A": "PUT /api/notas/15 com uma representação de substituição completa.",
+      "B": "POST /api/notas com os dados para uma nova nota.",
+      "C": "DELETE /api/notas/15.",
+      "D": "PATCH /api/notas/15 com o novo título."
+    },
+    "answer": "D",
+    "explanation": "PATCH expressa uma alteração parcial. PUT é usado para uma substituição completa na distinção pedida pela ficha.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 4
+      },
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 21
+      }
+    ]
+  },
+  {
+    "id": "backend-11",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Se o caminho do pedido for /turmas/3, onde fica o valor \"3\" neste código Express?",
+    "code": "app.get(\"/turmas/:numero\", (req, res) => { /* resposta */ });",
+    "options": {
+      "A": "req.params.numero",
+      "B": "req.body.numero",
+      "C": "req.query.numero",
+      "D": "req.params.turmas"
+    },
+    "answer": "A",
+    "explanation": "O segmento com dois pontos declara um parâmetro de rota. O Express coloca o segmento correspondente em req.params.",
+    "sources": [
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 22
+      },
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "backend-12",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Uma rota GET recebe o identificador de uma nota que não existe. Que resposta é coerente com o exemplo?",
+    "options": {
+      "A": "200 OK com uma nota inventada",
+      "B": "404 Not Found",
+      "C": "201 Created",
+      "D": "500 Internal Server Error"
+    },
+    "answer": "B",
+    "explanation": "O servidor reconhece o pedido, mas não encontra o recurso solicitado, pelo que responde com 404.",
+    "sources": [
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 23
+      }
+    ]
+  },
+  {
+    "id": "backend-13",
+    "topic": "backend",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Num pedido GET a /notas/recentes, qual resposta é enviada com estas duas rotas e sem chamadas a next()?",
+    "code": "app.get(\"/notas/:id\", (req, res) => res.send(\"Parâmetro\"));\napp.get(\"/notas/recentes\", (req, res) => res.send(\"Recentes\"));",
+    "options": {
+      "A": "\"Recentes\"",
+      "B": "As duas respostas pela mesma ligação.",
+      "C": "\"Parâmetro\"",
+      "D": "Sempre 404."
+    },
+    "answer": "C",
+    "explanation": "O Express avalia as rotas pela ordem de registo. A primeira aceita \"recentes\" como parâmetro e termina o pedido.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "backend-14",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "teoria",
+    "prompt": "Que tarefa é adequada para middleware Express executado antes de uma rota?",
+    "options": {
+      "A": "Substituir o motor JavaScript do navegador.",
+      "B": "Montar um fragmento JSX no elemento root.",
+      "C": "Atribuir classes CSS aos componentes React.",
+      "D": "Registar o pedido e depois permitir que o processamento prossiga."
+    },
+    "answer": "D",
+    "explanation": "O middleware processa pedidos durante o percurso até à resposta. A ordem de registo influencia as funções executadas.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 3
+      },
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "backend-15",
+    "topic": "backend",
+    "difficulty": "dificil",
+    "type": "pratica",
+    "prompt": "Para POST /sum, qual entrada deve ser rejeitada pela regra «array com pelo menos um número e apenas valores numéricos»?",
+    "options": {
+      "A": "[2, \"3\", 5]",
+      "B": "[0]",
+      "C": "[-2, 1.5]",
+      "D": "[2, 3, 5]"
+    },
+    "answer": "A",
+    "explanation": "O segundo item é uma cadeia. Se a regra exige valores numéricos, converter silenciosamente a cadeia mudaria o contrato de validação.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 5
+      },
+      {
+        "pdf": "aula01.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "backend-16",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Qual caminho deve pedir o frontend ao Express no exemplo das notas?",
+    "options": {
+      "A": "/notes",
+      "B": "/api/notes",
+      "C": "/database.sqlite",
+      "D": "/src/Note.jsx"
+    },
+    "answer": "B",
+    "explanation": "O exemplo troca /notes do json-server por /api/notes no backend Express.",
+    "sources": [
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "backend-17",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "teoria",
+    "prompt": "Que componentes têm de coincidir para dois URL terem a mesma origem?",
+    "options": {
+      "A": "Caminho, cadeia de consulta e fragmento.",
+      "B": "Protocolo, caminho e cadeia de consulta.",
+      "C": "Protocolo, nome do anfitrião e porto.",
+      "D": "Nome do anfitrião, caminho e fragmento."
+    },
+    "answer": "C",
+    "explanation": "A política de origem considera o protocolo, o anfitrião e o porto.",
+    "sources": [
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "backend-18",
+    "topic": "backend",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Um frontend está em http://localhost:5173 e a API em http://localhost:3001. Por que motivo o pedido é entre origens diferentes?",
+    "options": {
+      "A": "O caminho da API é diferente.",
+      "B": "localhost tem sempre uma origem diferente em cada pedido.",
+      "C": "O protocolo difere entre as duas URLs.",
+      "D": "O porto é diferente."
+    },
+    "answer": "D",
+    "explanation": "Embora protocolo e anfitrião coincidam, a alteração do porto é suficiente para mudar a origem.",
+    "sources": [
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 5
+      },
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "backend-19",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Que configuração do exemplo autoriza o acesso do frontend à API Express de outra origem?",
+    "options": {
+      "A": "Registar o middleware CORS no backend.",
+      "B": "Editar apenas a tag title do frontend.",
+      "C": "Trocar o método GET por POST em todos os pedidos.",
+      "D": "Guardar o endereço da API em localStorage."
+    },
+    "answer": "A",
+    "explanation": "O middleware CORS configura a resposta do servidor para permitir o acesso entre origens, de acordo com a configuração.",
+    "sources": [
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 6
+      },
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 7
+      }
+    ]
+  },
+  {
+    "id": "backend-20",
+    "topic": "backend",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Que característica do SQLite é relevante no exemplo da aula?",
+    "options": {
+      "A": "Exige um processo de servidor SQL separado.",
+      "B": "O motor é embutido e a base de dados pode viver num ficheiro.",
+      "C": "Só pode guardar documentos HTML.",
+      "D": "Depende sempre de uma conta num serviço remoto."
+    },
+    "answer": "B",
+    "explanation": "O SQLite executa o motor localmente na aplicação e guarda estruturas e dados num ficheiro.",
+    "sources": [
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "id": "backend-21",
+    "topic": "backend",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Que efeito tem CREATE TABLE IF NOT EXISTS notes (...) quando a tabela já existe?",
+    "options": {
+      "A": "Apaga os dados da tabela existente.",
+      "B": "Cria automaticamente uma segunda tabela notes.",
+      "C": "Mantém a tabela existente.",
+      "D": "Converte todas as colunas existentes em texto."
+    },
+    "answer": "C",
+    "explanation": "A condição IF NOT EXISTS evita repetir a criação de uma tabela com o mesmo nome.",
+    "sources": [
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 10
+      }
+    ]
+  },
+  {
+    "id": "backend-22",
+    "topic": "backend",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Qual chamada usada no exemplo é adequada para obter o conjunto de linhas de SELECT * FROM notes?",
+    "options": {
+      "A": "db.prepare(\"SELECT * FROM notes\").get()",
+      "B": "db.prepare(\"SELECT * FROM notes\").run()",
+      "C": "db.run(\"DROP TABLE notes\")",
+      "D": "db.prepare(\"SELECT * FROM notes\").all()"
+    },
+    "answer": "D",
+    "explanation": "O exemplo usa all para obter todas as notas. get é usado na consulta de uma nota.",
+    "sources": [
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 13
+      },
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 14
+      }
+    ]
+  },
+  {
+    "id": "backend-23",
+    "topic": "backend",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Na rota de eliminação, o que indica result.changes igual a 0?",
+    "options": {
+      "A": "Nenhuma linha correspondeu à eliminação.",
+      "B": "Uma nota foi eliminada e a tabela ficou vazia.",
+      "C": "Foram eliminadas todas as linhas.",
+      "D": "O identificador foi convertido automaticamente em 0."
+    },
+    "answer": "A",
+    "explanation": "changes conta as linhas afetadas pela instrução. Zero permite à rota devolver 404 para uma nota inexistente.",
+    "sources": [
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "backend-24",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "pratica",
+    "prompt": "Que opção escolherias para guardar palavras-passe numa base de dados?",
+    "options": {
+      "A": "Texto simples protegido apenas por login da aplicação.",
+      "B": "Um hash de palavra-passe com salt, por exemplo com bcrypt.",
+      "C": "Codificação Base64.",
+      "D": "Cifra reversível com uma chave para recuperar cada palavra-passe."
+    },
+    "answer": "B",
+    "explanation": "Um algoritmo de hash desenhado para palavras-passe, com salt, permite verificar a palavra-passe apresentada sem guardar um valor recuperável.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 2
+      }
+    ]
+  }
+]

@@ -1,0 +1,486 @@
+[
+  {
+    "id": "javascript-01",
+    "topic": "javascript",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Que instrução envia a expressão total para a consola?",
+    "options": {
+      "A": "console.read(total)",
+      "B": "typeof total",
+      "C": "return total",
+      "D": "console.log(total)"
+    },
+    "answer": "D",
+    "explanation": "console.log escreve o valor na consola. typeof produz uma cadeia com o tipo.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "javascript-02",
+    "topic": "javascript",
+    "difficulty": "facil",
+    "type": "codigo",
+    "prompt": "Que valor é mostrado na consola?",
+    "code": "let cidade = \"Coimbra\";\ncidade = \"Porto\";\nconsole.log(cidade);",
+    "options": {
+      "A": "\"Porto\"",
+      "B": "\"Coimbra\"",
+      "C": "undefined",
+      "D": "O código dá erro de reatribuição."
+    },
+    "answer": "A",
+    "explanation": "A declaração com let permite atribuir um novo valor à mesma variável.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "id": "javascript-03",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "O que acontece quando a segunda linha é executada?",
+    "code": "const pontos = 10;\npontos = 12;",
+    "options": {
+      "A": "pontos passa a valer 12.",
+      "B": "Ocorre um erro de reatribuição.",
+      "C": "pontos passa a valer undefined.",
+      "D": "É criada automaticamente uma segunda variável pontos."
+    },
+    "answer": "B",
+    "explanation": "const impede reatribuir o identificador depois da inicialização.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 9
+      }
+    ]
+  },
+  {
+    "id": "javascript-04",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "O que escreve a última linha?",
+    "code": "let nota = 4;\nlet Nota = 9;\nconsole.log(nota, Nota);",
+    "options": {
+      "A": "9 9",
+      "B": "4 4",
+      "C": "4 9",
+      "D": "Ocorre um erro por declarar o mesmo nome."
+    },
+    "answer": "C",
+    "explanation": "Os nomes distinguem maiúsculas de minúsculas. nota e Nota identificam duas variáveis.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 10
+      }
+    ]
+  },
+  {
+    "id": "javascript-05",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "O que é apresentado ao executar a instrução?",
+    "code": "console.log(typeof null);",
+    "options": {
+      "A": "\"null\"",
+      "B": "\"undefined\"",
+      "C": "\"boolean\"",
+      "D": "\"object\""
+    },
+    "answer": "D",
+    "explanation": "typeof null devolve historicamente a cadeia \"object\", apesar de null representar ausência intencional de valor.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "javascript-06",
+    "topic": "javascript",
+    "difficulty": "facil",
+    "type": "codigo",
+    "prompt": "Que valor e tipo tem o resultado desta expressão?",
+    "code": "String(false)",
+    "options": {
+      "A": "A cadeia \"false\".",
+      "B": "O booleano false.",
+      "C": "O número 0.",
+      "D": "A cadeia vazia."
+    },
+    "answer": "A",
+    "explanation": "String converte o valor booleano numa cadeia que representa esse valor.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": "javascript-07",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Qual é o resultado de Number(\"doze\")?",
+    "options": {
+      "A": "12",
+      "B": "NaN",
+      "C": "0",
+      "D": "undefined"
+    },
+    "answer": "B",
+    "explanation": "A cadeia não representa um número. Number devolve NaN quando a conversão falha.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "javascript-08",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Que valor produz Boolean(\"\")?",
+    "options": {
+      "A": "true",
+      "B": "null",
+      "C": "false",
+      "D": "undefined"
+    },
+    "answer": "C",
+    "explanation": "Uma cadeia vazia converte-se em false. Uma cadeia não vazia converte-se em true.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "javascript-09",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Qual é o resultado desta comparação estrita?",
+    "code": "\"20\" === 20",
+    "options": {
+      "A": "true",
+      "B": "\"20\"",
+      "C": "TypeError",
+      "D": "false"
+    },
+    "answer": "D",
+    "explanation": "A igualdade estrita não converte tipos. A cadeia \"20\" e o número 20 são valores de tipos diferentes.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 20
+      }
+    ]
+  },
+  {
+    "id": "javascript-10",
+    "topic": "javascript",
+    "difficulty": "facil",
+    "type": "teoria",
+    "prompt": "Em function dividir(a, b) { return a / b; }, como se chamam a e b na declaração?",
+    "options": {
+      "A": "Parâmetros.",
+      "B": "Argumentos da chamada.",
+      "C": "Nomes de tipos.",
+      "D": "Propriedades do retorno."
+    },
+    "answer": "A",
+    "explanation": "Os parâmetros são nomes declarados pela função. Os argumentos são os valores fornecidos quando a função é chamada.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 23
+      }
+    ]
+  },
+  {
+    "id": "javascript-11",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Qual é o valor de resultado?",
+    "code": "function produto(a, b) { return a * b; }\nconst resultado = produto(3, 4);",
+    "options": {
+      "A": "3",
+      "B": "12",
+      "C": "4",
+      "D": "undefined"
+    },
+    "answer": "B",
+    "explanation": "return envia o produto dos dois argumentos de volta para o ponto da chamada.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 24
+      }
+    ]
+  },
+  {
+    "id": "javascript-12",
+    "topic": "javascript",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "O que imprime a última linha?",
+    "code": "let n = 3;\nconst a = n++;\nconst b = ++n;\nconsole.log(a, b, n);",
+    "options": {
+      "A": "4 5 5",
+      "B": "3 4 5",
+      "C": "3 5 5",
+      "D": "4 4 5"
+    },
+    "answer": "C",
+    "explanation": "n++ devolve o valor antigo, 3, e incrementa n para 4. ++n incrementa antes de devolver, logo b e n valem 5.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 27
+      }
+    ]
+  },
+  {
+    "id": "javascript-13",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Qual é o valor de mensagem?",
+    "code": "const hora = 18;\nconst mensagem = hora < 18 ? \"Aberto\" : \"Fechado\";",
+    "options": {
+      "A": "\"Aberto\"",
+      "B": "false",
+      "C": "undefined",
+      "D": "\"Fechado\""
+    },
+    "answer": "D",
+    "explanation": "Como 18 < 18 é falso, o operador ternário escolhe a expressão depois dos dois pontos.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 32
+      }
+    ]
+  },
+  {
+    "id": "javascript-14",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Qual é o valor de notas.length logo após esta linha?",
+    "code": "const notas = new Array(4);",
+    "options": {
+      "A": "4",
+      "B": "1",
+      "C": "0",
+      "D": "undefined"
+    },
+    "answer": "A",
+    "explanation": "No construtor Array com um único argumento inteiro não negativo, o argumento indica o comprimento inicial.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 35
+      }
+    ]
+  },
+  {
+    "id": "javascript-15",
+    "topic": "javascript",
+    "difficulty": "facil",
+    "type": "codigo",
+    "prompt": "Qual é o resultado desta expressão?",
+    "code": "const temas = [\"HTML\", \"CSS\", \"JS\"];\ntemas[temas.length - 1]",
+    "options": {
+      "A": "\"CSS\"",
+      "B": "\"JS\"",
+      "C": "\"HTML\"",
+      "D": "undefined"
+    },
+    "answer": "B",
+    "explanation": "Os índices começam em 0. O último índice é o comprimento menos um.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 36
+      }
+    ]
+  },
+  {
+    "id": "javascript-16",
+    "topic": "javascript",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Qual o valor final de n?",
+    "code": "let n = 5;\ndo { n++; } while (n < 5);",
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "6",
+      "D": "O ciclo não termina."
+    },
+    "answer": "C",
+    "explanation": "O corpo de do...while executa uma vez antes do primeiro teste. n passa a 6 e a condição é falsa.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 38
+      }
+    ]
+  },
+  {
+    "id": "javascript-17",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Que valores são escritos pelo ciclo?",
+    "code": "for (let i = 0; i < 3; i++) console.log(i);",
+    "options": {
+      "A": "0, 1, 2, 3",
+      "B": "1, 2, 3",
+      "C": "1, 2",
+      "D": "0, 1, 2"
+    },
+    "answer": "D",
+    "explanation": "i começa em 0 e a condição i < 3 exclui 3. O incremento ocorre no final de cada iteração.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 39
+      }
+    ]
+  },
+  {
+    "id": "javascript-18",
+    "topic": "javascript",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Que valores percorre i neste ciclo?",
+    "code": "for (const i in [\"a\", \"b\"]) console.log(i);",
+    "options": {
+      "A": "As cadeias \"0\" e \"1\".",
+      "B": "Os valores \"a\" e \"b\".",
+      "C": "Os números 0 e 1.",
+      "D": "A cadeia \"length\"."
+    },
+    "answer": "A",
+    "explanation": "for...in percorre as propriedades enumeráveis. Neste array, os nomes das propriedades de índice são cadeias.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 40
+      }
+    ]
+  },
+  {
+    "id": "javascript-19",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Que sequência é escrita por este ciclo?",
+    "code": "for (const cidade of [\"Lisboa\", \"Coimbra\"]) console.log(cidade);",
+    "options": {
+      "A": "0, 1",
+      "B": "Lisboa, Coimbra",
+      "C": "\"0\", \"1\"",
+      "D": "Coimbra, Lisboa"
+    },
+    "answer": "B",
+    "explanation": "for...of percorre os valores do array pela ordem de iteração.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 41
+      }
+    ]
+  },
+  {
+    "id": "javascript-20",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "prompt": "Que array fica em dobro?",
+    "code": "const numeros = [3, 5, 7];\nconst dobro = numeros.map(n => n * 2);",
+    "options": {
+      "A": "[3, 5, 7, 6, 10, 14]",
+      "B": "[15]",
+      "C": "[6, 10, 14]",
+      "D": "[3, 5, 7]"
+    },
+    "answer": "C",
+    "explanation": "map aplica a função a cada elemento e cria um novo array com os valores devolvidos.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "javascript-21",
+    "topic": "javascript",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "Qual é o resultado deste código depois da mutação e da reatribuição?",
+    "code": "let a = { n: 2 };\nlet b = a;\nb.n = 8;\nb = { n: 13 };\nconsole.log(a.n, b.n);",
+    "options": {
+      "A": "13 13",
+      "B": "2 13",
+      "C": "8 8",
+      "D": "8 13"
+    },
+    "answer": "D",
+    "explanation": "a e b começam por referir o mesmo objeto. A mutação afeta-o. Atribuir outro objeto a b deixa a a apontar para o primeiro.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 4
+      },
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "javascript-22",
+    "topic": "javascript",
+    "difficulty": "dificil",
+    "type": "codigo",
+    "prompt": "O que é apresentado pela comparação dos dois objetos?",
+    "code": "const a = { id: 1 };\nconst b = { id: 1 };\nconsole.log(a === b);",
+    "options": {
+      "A": "false",
+      "B": "true",
+      "C": "undefined",
+      "D": "A comparação lança uma exceção."
+    },
+    "answer": "A",
+    "explanation": "Cada literal cria um objeto distinto. A igualdade estrita entre objetos depende de ambos partilharem a mesma referência.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 3
+      }
+    ]
+  }
+]
