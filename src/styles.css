@@ -116,13 +116,16 @@ select, input[type="number"] { width: 100%; min-width: 0; min-height: 43px; padd
 .code-block { max-width: 100%; overflow: auto; margin: 12px 0; padding: 12px 14px; border-radius: 8px; background: #172d25; color: #e9f6ec; font-size: .83rem; line-height: 1.6; tab-size: 2; }
 .answer-list { display: grid; gap: 8px; margin-top: 15px; }
 .answer { min-width: 0; display: flex; align-items: center; gap: .7rem; padding: 8px 10px; min-height: 52px; border: 1px solid var(--line); border-radius: 9px; background: white; text-align: left; }
-.answer:hover:not([aria-disabled]), .answer.selected { border-color: #689c85; background: var(--green-soft); }
-.answer[aria-disabled] { cursor: default; }
+.answer:enabled:not(.selected):hover { border-color: #689c85; background: var(--green-soft); }
+.answer.selected { border-color: #687482; background: #edf0f4; }
+.answer:disabled { opacity: 1; }
 .answer-letter { display: grid; place-items: center; width: 31px; min-width: 31px; height: 31px; border-radius: 7px; background: #eff3f0; font-size: .82rem; font-weight: 740; }
 .answer-text { overflow-wrap: anywhere; }
-.answer-indicator { margin-left: auto; font-size: 1.2rem; font-weight: 800; }
-.answer.correct, .feedback.correct, .status.correct { border-color: #90b8a2; background: #e6f4eb; color: #174e34; }
-.answer.wrong, .feedback.wrong, .status.wrong { border-color: #e4b6a8; background: var(--danger-soft); color: var(--danger); }
+.answer-indicator { margin-left: auto; padding: 3px 7px; border-radius: 5px; background: var(--answer-accent); color: white; font-size: .75rem; font-weight: 750; white-space: nowrap; }
+.answer.correct { --answer-accent: #1b6541; border-color: var(--answer-accent); background: #c8ead7; color: #103f2c; }
+.answer.wrong { --answer-accent: #983b35; border-color: var(--answer-accent); background: #f6d2cf; color: #721d18; }
+.feedback.correct, .status.correct { border-color: #90b8a2; background: #e6f4eb; color: #174e34; }
+.feedback.wrong, .status.wrong { border-color: #e4b6a8; background: var(--danger-soft); color: var(--danger); }
 .feedback { margin-top: 12px; padding: 12px; border: 1px solid; border-radius: 9px; }
 .correction p { margin-top: .3rem; }
 .sources { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: .55rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .83rem; overflow-wrap: anywhere; }

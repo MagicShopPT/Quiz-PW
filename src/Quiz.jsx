@@ -31,6 +31,7 @@ export function Quiz({ session, onFinish }) {
   const [answers, setAnswers] = useState({})
   const [now, setNow] = useState(Date.now)
   const questionRef = useRef(null)
+  const feedbackRef = useRef(null)
   const finished = useRef(false)
   const exam = session.mode === 'exam'
   const total = session.questions.length
@@ -68,6 +69,10 @@ export function Quiz({ session, onFinish }) {
     questionRef.current.focus()
   }, [index])
 
+  useEffect(() => {
+    if (revealed) feedbackRef.current.focus({ preventScroll: true })
+  }, [revealed])
+
   function isOpen() {
     const time = Date.now()
     if (getClock(session, time).expired) complete(time)
@@ -75,9 +80,11 @@ export function Quiz({ session, onFinish }) {
   }
 
   function choose(option) {
-    if (isOpen() && !revealed) {
-      setAnswers(previous => ({ ...previous, [question.id]: option }))
-    }
+    if (!isOpen()) return
+    setAnswers(previous => {
+      if (!exam && previous[question.id] !== undefined) return previous
+      return { ...previous, [question.id]: option }
+    })
   }
 
   function clearAnswer() {
@@ -133,18 +140,19 @@ export function Quiz({ session, onFinish }) {
               const state = correct ? 'correct' : wrong ? 'wrong' : picked ? 'selected' : ''
               return (
                 <button type="button" className={`answer ${state}`} key={option} aria-pressed={picked}
-                  aria-disabled={revealed || undefined} onClick={() => choose(option)}>
+                  disabled={revealed} onClick={() => choose(option)}>
                   <span className="answer-letter">{LETTERS[position]}</span>
                   <span className="answer-text">{question.options[option]}</span>
-                  {correct && <span className="answer-indicator" aria-label="Resposta certa">✓</span>}
-                  {wrong && <span className="answer-indicator" aria-label="Resposta errada">×</span>}
+                  {correct && <span className="answer-indicator"><span aria-hidden="true">✓</span> Certa</span>}
+                  {wrong && <span className="answer-indicator"><span aria-hidden="true">×</span> Errada</span>}
                 </button>
               )
             })}
           </div>
           {revealed && (
-            <div className={`feedback ${selected === question.answer ? 'correct' : 'wrong'}`} aria-live="polite">
-              <strong>{selected === question.answer ? 'Resposta certa' : 'Resposta errada'}</strong>
+            <div className={`feedback ${selected === question.answer ? 'correct' : 'wrong'}`}
+              ref={feedbackRef} tabIndex="-1" role="group" aria-labelledby="answer-feedback-title">
+              <strong id="answer-feedback-title">{selected === question.answer ? 'Resposta certa' : 'Resposta errada'}</strong>
               <Correction question={question} />
             </div>
           )}
@@ -159,7 +167,7 @@ export function Quiz({ session, onFinish }) {
               </>
             ) : (
               <button type="button" className="button primary next" onClick={last ? finishNow : () => goTo(index + 1)}>
-                {last ? 'Ver resultados' : revealed ? 'Seguinte →' : 'Saltar pergunta →'}
+                {last ? 'Ver resultados' : revealed ? 'Próxima pergunta' : 'Saltar pergunta →'}
               </button>
             )}
           </div>
