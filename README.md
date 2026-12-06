@@ -15,7 +15,9 @@ Abre o endereço mostrado pelo Vite, normalmente [http://localhost:5173](http://
 
 - **Estudo** apresenta uma pergunta de cada vez e corrige-a quando escolhes uma opção. Podes saltar perguntas e consultar a correção no fim.
 - **Frequência** permite escolher 10, 20, 30 ou 50 perguntas e definir um limite de 1 a 180 minutos ou jogar sem limite. Podes voltar atrás, navegar diretamente por número, alterar ou limpar respostas. As respostas certas só aparecem depois de terminares ou de o tempo expirar.
-- **Revisão** seleciona as perguntas que erraste e prioriza os temas com menor taxa acumulada de acerto. Essa taxa divide o número de respostas certas pelo total de perguntas apresentadas no tema. Voltar a acertar numa pergunta retira-a da lista pendente. Saltá-la mantém-na na lista.
+- **Revisão** corrige imediatamente e tem três modalidades. **Rever perguntas erradas** mostra os erros pendentes e permite repetir erros anteriores com a opção **Incluir erros já corrigidos**. **Reforçar temas com dificuldades** usa todo o banco e começa pelos temas com menor taxa acumulada de acerto. **Revisão geral** baralha as perguntas de todo o banco. As três modalidades permitem escolher os temas, a dificuldade e o número de perguntas.
+
+A taxa de acerto por tema divide as respostas certas pelo total de perguntas apresentadas nesse tema. No reforço, os temas com uma taxa inferior a 100% e pelo menos uma resposta dada têm prioridade. Sem respostas registadas, os temas escolhidos têm a mesma prioridade. Acertar numa pergunta retira-a da lista pendente e as tentativas anteriores continuam no histórico. Saltar uma pergunta mantém-na na lista pendente.
 
 A classificação é calculada por `20 × respostas certas ÷ total de perguntas` e apresentada com até duas casas decimais. As respostas erradas e em branco valem zero. Os três modos permitem selecionar temas e dificuldade. Se os filtros deixarem menos perguntas do que a quantidade exigida no modo Frequência, ajusta a configuração antes de iniciar.
 

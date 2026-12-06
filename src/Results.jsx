@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { questionById } from './bank.js'
 import { Code, Correction } from './Quiz.jsx'
-import { LETTERS, MODES, TOPICS, dateFormat, formatTime, getTopicResults, gradeFormat } from './quiz.js'
+import { LETTERS, MODES, REVIEW_MODES, TOPICS, dateFormat, formatTime, getTopicResults, gradeFormat } from './quiz.js'
 
 const STATUSES = { correct: 'Certa', wrong: 'Errada', blank: 'Por responder' }
 
@@ -64,7 +64,7 @@ export function Results({ result, onBack, backLabel }) {
     <div className="review-layout">
       <div className="page-heading">
         <div>
-          <p className="eyebrow"><span /> {MODES[result.mode].label}</p>
+          <p className="eyebrow"><span /> {REVIEW_MODES[result.reviewMode]?.label ?? MODES[result.mode].label}</p>
           <h1>Resultados da sessão</h1>
           <p>{result.timedOut ? 'O tempo terminou.' : 'Sessão concluída.'} Tempo decorrido {formatTime(result.elapsedSeconds)}.</p>
         </div>
@@ -127,6 +127,7 @@ export function History({ profile, onOpen, onReset, onPractice }) {
                 <li key={result.id}>
                   <div>
                     <strong>{MODES[result.mode].label}</strong>
+                    {REVIEW_MODES[result.reviewMode] && <p>{REVIEW_MODES[result.reviewMode].label}</p>}
                     <p>{dateFormat.format(result.endedAt)} · {result.correct}/{result.total} certas · {formatTime(result.elapsedSeconds)}</p>
                   </div>
                   <span>{gradeFormat.format(result.grade)}/20</span>

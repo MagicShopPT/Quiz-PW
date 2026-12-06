@@ -3,13 +3,15 @@ import { bank } from './bank.js'
 import { Quiz } from './Quiz.jsx'
 import { History, Results } from './Results.jsx'
 import {
-  DIFFICULTIES, EXAM_COUNTS, MAX_EXAM_MINUTES, MODES, TOPICS,
-  addResult, eligibleQuestions, getTopicResults, gradeFormat, selectQuestions,
+  DIFFICULTIES, EXAM_COUNTS, MAX_EXAM_MINUTES, MODES, REVIEW_MODES, TOPICS,
+  addResult, eligibleQuestions, getTopicResults, getWrongQuestionIds, gradeFormat, percentFormat, selectQuestions,
 } from './quiz.js'
 import { emptyProfile, loadProfile, saveProfile } from './storage.js'
 
 const initialSettings = {
   mode: 'study',
+  reviewMode: 'mistakes',
+  includeRecovered: false,
   topics: TOPICS.map(topic => topic.id),
   difficulty: 'todos',
   studyCount: '10',
@@ -20,8 +22,12 @@ const initialSettings = {
 }
 
 function Setup({ settings, setSettings, profile, onStart }) {
-  const { mode, topics, difficulty, studyCount, reviewCount, examCount, timed, minutes } = settings
-  const available = eligibleQuestions(bank, settings, profile.wrongIds)
+  const { mode, reviewMode, includeRecovered, topics, difficulty, studyCount, reviewCount, examCount, timed, minutes } = settings
+  const reviewingMistakes = mode === 'review' && reviewMode === 'mistakes'
+  const pastErrors = reviewingMistakes ? getWrongQuestionIds(profile) : []
+  const wrongIds = includeRecovered ? pastErrors : profile.wrongIds
+  const pool = eligibleQuestions(bank, { ...settings, topics: initialSettings.topics }, wrongIds)
+  const available = pool.filter(question => topics.includes(question.topic))
   const countField = mode === 'review' ? 'reviewCount' : 'studyCount'
   const requested = Number(mode === 'review' ? reviewCount : studyCount)
   const count = mode === 'exam' ? examCount : Math.min(requested, available.length)
@@ -30,10 +36,8 @@ function Setup({ settings, setSettings, profile, onStart }) {
   const hasDeadline = mode === 'exam' && timed
   const validTime = !hasDeadline || (Number.isInteger(duration) && duration >= 1 && duration <= MAX_EXAM_MINUTES)
   const allTopics = topics.length === TOPICS.length
-  const topicCounts = Object.fromEntries(TOPICS.map(topic => [
-    topic.id,
-    eligibleQuestions(bank, { ...settings, topics: [topic.id] }, profile.wrongIds).length,
-  ]))
+  const topicCounts = Object.fromEntries(TOPICS.map(topic => [topic.id, 0]))
+  for (const question of pool) topicCounts[question.topic] += 1
   const latest = profile.history[0]
   const update = (key, value) => setSettings(previous => ({ ...previous, [key]: value }))
   const toggleTopic = id => update('topics', topics.includes(id) ? topics.filter(topic => topic !== id) : [...topics, id])
@@ -65,6 +69,25 @@ function Setup({ settings, setSettings, profile, onStart }) {
               ))}
             </div>
           </section>
+          {mode === 'review' && (
+            <section aria-labelledby="review-mode-title" className="panel">
+              <h2 id="review-mode-title">Modalidade de revisão</h2>
+              <div className="review-choices" role="radiogroup" aria-labelledby="review-mode-title">
+                {Object.entries(REVIEW_MODES).map(([id, option]) => (
+                  <label key={id} className={`topic-option ${reviewMode === id ? 'selected' : ''}`}>
+                    <span className="topic-name">{option.label}<small>{option.description}</small></span>
+                    <input type="radio" name="reviewMode" value={id} checked={reviewMode === id} onChange={() => update('reviewMode', id)} />
+                  </label>
+                ))}
+              </div>
+              {reviewingMistakes && (
+                <label className="check-label">
+                  <input type="checkbox" checked={includeRecovered} onChange={event => update('includeRecovered', event.target.checked)} />
+                  Incluir erros já corrigidos
+                </label>
+              )}
+            </section>
+          )}
           <section aria-labelledby="topics-title" className="panel">
             <div className="section-heading">
               <h2 id="topics-title">Temas</h2>
@@ -121,8 +144,10 @@ function Setup({ settings, setSettings, profile, onStart }) {
             <div className="setup-action">
               <div aria-live="polite">
                 <strong>{available.length} {available.length === 1 ? 'pergunta disponível' : 'perguntas disponíveis'}</strong>
-                {mode === 'review' && profile.wrongIds.length === 0 && <p>As perguntas que errares nos outros modos aparecem aqui.</p>}
-                {mode === 'review' && profile.wrongIds.length > 0 && available.length === 0 && <p>Nenhuma pergunta por rever corresponde aos filtros.</p>}
+                {reviewingMistakes && wrongIds.length === 0 && <p>{pastErrors.length > 0
+                  ? 'Sem erros pendentes. Podes incluir erros já corrigidos.'
+                  : 'As perguntas que errares ficam disponíveis aqui.'}</p>}
+                {mode === 'review' && available.length === 0 && (!reviewingMistakes || wrongIds.length > 0) && <p>Escolhe outros temas ou outra dificuldade.</p>}
                 {mode === 'exam' && examCount > available.length && <p>Escolhe mais temas, outra dificuldade ou um teste mais curto.</p>}
                 {mode !== 'exam' && validCount && requested > count && <p>A sessão terá {count} {count === 1 ? 'pergunta' : 'perguntas'}.</p>}
                 {mode !== 'exam' && available.length > 0 && !validCount && <p>Indica um número inteiro de perguntas igual ou superior a 1.</p>}
@@ -133,6 +158,16 @@ function Setup({ settings, setSettings, profile, onStart }) {
               </button>
             </div>
           </section>
+          {mode === 'review' && (
+            <section className="panel" aria-labelledby="review-stats-title">
+              <h2 id="review-stats-title">Estatísticas de revisão</h2>
+              <dl className="progress-list">
+                <div><dt>Banco total</dt><dd>{bank.length}</dd></div>
+                <div><dt>Na revisão atual</dt><dd>{available.length}</dd></div>
+                <div><dt>Do banco total</dt><dd>{percentFormat.format(available.length / bank.length)}</dd></div>
+              </dl>
+            </section>
+          )}
           <aside className="progress-overview">
             <section className="panel" aria-labelledby="progress-title">
               <h2 id="progress-title">O teu progresso</h2>
@@ -178,11 +213,12 @@ export default function App() {
   }
 
   function start(pool, count, duration) {
-    const questions = selectQuestions(pool, count, settings.mode, getTopicResults(profile.history))
+    const questions = selectQuestions(pool, count, settings, getTopicResults(profile.history))
     const startedAt = Date.now()
     setSession({
       id: Array.from(crypto.getRandomValues(new Uint32Array(4)), part => part.toString(16).padStart(8, '0')).join(''),
       mode: settings.mode,
+      reviewMode: settings.mode === 'review' ? settings.reviewMode : undefined,
       questions,
       startedAt,
       deadline: duration === null ? null : startedAt + duration * 60_000,

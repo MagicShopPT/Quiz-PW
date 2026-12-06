@@ -13,19 +13,34 @@ export const TYPES = { teoria: 'Teoria', codigo: 'Leitura de código', pratica: 
 export const MODES = {
   study: { label: 'Estudo', symbol: '▤', description: 'Responde e lê a explicação logo a seguir.' },
   exam: { label: 'Frequência', symbol: '◷', description: 'Simula a prova e consulta a correção no fim.' },
-  review: { label: 'Revisão', symbol: '↻', description: 'Volta às perguntas erradas e aos temas mais difíceis para ti.' },
+  review: { label: 'Revisão', symbol: '↻', description: 'Revê erros, reforça temas ou percorre toda a matéria.' },
+}
+export const REVIEW_MODES = {
+  mistakes: { label: 'Rever perguntas erradas', description: 'Repete as perguntas que erraste.' },
+  reinforce: { label: 'Reforçar temas com dificuldades', description: 'Começa pelos temas com menor taxa de acerto.' },
+  general: { label: 'Revisão geral', description: 'Pratica com perguntas de todo o banco.' },
 }
 export const LETTERS = ['A', 'B', 'C', 'D']
 export const EXAM_COUNTS = [10, 20, 30, 50]
 export const MAX_EXAM_MINUTES = 180
 
-export function eligibleQuestions(bank, { topics, difficulty, mode }, wrongIds) {
+export function getWrongQuestionIds({ history, wrongIds }) {
+  const ids = new Set(wrongIds)
+  for (const result of history) {
+    for (const answer of result.responses) {
+      if (answer.status === 'wrong') ids.add(answer.id)
+    }
+  }
+  return [...ids]
+}
+
+export function eligibleQuestions(bank, { topics, difficulty, mode, reviewMode }, wrongIds = []) {
   const selected = new Set(topics)
-  const wrong = new Set(wrongIds)
+  const wrong = mode === 'review' && reviewMode === 'mistakes' ? new Set(wrongIds) : null
   return bank.filter(question =>
     selected.has(question.topic) &&
     (difficulty === 'todos' || question.difficulty === difficulty) &&
-    (mode !== 'review' || wrong.has(question.id)),
+    (!wrong || wrong.has(question.id)),
   )
 }
 
@@ -52,11 +67,12 @@ export function getTopicResults(history) {
   return topics
 }
 
-export function selectQuestions(pool, count, mode, topicResults, random = Math.random) {
+export function selectQuestions(pool, count, { mode, reviewMode }, topicResults, random = Math.random) {
   const ordered = shuffle(pool, random)
-  if (mode === 'review') {
+  if (mode === 'review' && reviewMode !== 'general') {
     const rate = topic => {
       const result = topicResults[topic]
+      if (reviewMode === 'reinforce' && !(result?.correct || result?.wrong)) return 1
       return result?.total ? result.correct / result.total : 0
     }
     ordered.sort((first, second) => rate(first.topic) - rate(second.topic))
@@ -84,6 +100,7 @@ export function makeResult(session, answers, endedAt, timedOut = false) {
   return {
     id: session.id,
     mode: session.mode,
+    ...(session.reviewMode && { reviewMode: session.reviewMode }),
     endedAt,
     elapsedSeconds: Math.floor(Math.max(0, endedAt - session.startedAt) / 1000),
     timedOut,
@@ -122,4 +139,5 @@ export function formatTime(seconds) {
 }
 
 export const gradeFormat = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 2 })
+export const percentFormat = new Intl.NumberFormat('pt-PT', { style: 'percent', maximumFractionDigits: 1 })
 export const dateFormat = new Intl.DateTimeFormat('pt-PT', { dateStyle: 'medium', timeStyle: 'short' })
