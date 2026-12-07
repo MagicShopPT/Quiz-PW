@@ -1,0 +1,494 @@
+[
+  {
+    "id": "explain-code-31",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Ficha 1 · Pergunta 31 — Explica o comportamento deste código HTML e CSS.",
+    "code": "<div class=\"box\">Exemplo</div>\n<style>\n.box {\n  width: 100px;\n  height: 100px;\n  background: red;\n  transition: background 0.5s;\n}\n.box:hover {\n  background: blue;\n}\n</style>",
+    "language": "html",
+    "options": {
+      "A": "A caixa tem 100 × 100 px e começa com fundo vermelho. Ao passar o cursor, o fundo mantém-se vermelho durante 0,5 s e muda de uma vez para azul no fim desse intervalo.",
+      "B": "A caixa tem 100 × 100 px e começa com fundo vermelho. Ao passar o cursor, :hover define o fundo azul e a transição interpola gradualmente a cor ao longo de 0,5 s.",
+      "C": "A caixa tem 100 × 100 px e começa com fundo vermelho. Ao passar o cursor, o fundo muda imediatamente para azul porque a transição só está declarada na regra .box.",
+      "D": "A caixa tem 100 × 100 px e começa com fundo vermelho. Ao passar o cursor, a cor do texto muda gradualmente para azul em 0,5 s, mantendo-se o fundo vermelho."
+    },
+    "answer": "B",
+    "explanation": "A regra .box fixa a largura e a altura em 100 px e define o fundo inicial vermelho.\nAo entrar com o cursor, .box:hover define azul para o fundo. A duração 0.5s indica o tempo de interpolação entre as cores e, neste código, a transição também ocorre no sentido inverso ao sair com o cursor.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 4
+      }
+    ],
+    "equivalentTo": "css-27"
+  },
+  {
+    "id": "explain-code-32",
+    "topic": "javascript",
+    "difficulty": "facil",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Ficha 1 · Pergunta 32 — Explica o que é apresentado na consola e o que acontece a numbers.",
+    "code": "const numbers = [1, 2, 3, 4];\nconst doubled = numbers.map(n => n * 2);\nconsole.log(doubled);",
+    "language": "javascript",
+    "options": {
+      "A": "A consola mostra [2, 4, 6, 8]. O map substitui cada valor em numbers e devolve uma referência a esse mesmo array, que fica guardada em doubled.",
+      "B": "A consola mostra [1, 2, 3, 4, 2, 4, 6, 8]. O map copia os valores originais para doubled e acrescenta os resultados da função, mantendo numbers intacto.",
+      "C": "A consola mostra [1, 2, 3, 4]. O map cria um novo array, mas a função de seta sem a palavra return deixa os valores inalterados.",
+      "D": "A consola mostra [2, 4, 6, 8]. O map aplica n => n * 2 a cada elemento e guarda os resultados num novo array, mantendo numbers com os valores originais."
+    },
+    "answer": "D",
+    "explanation": "O map chama a função de seta para cada elemento de numbers, pela ordem original. A expressão n * 2 é devolvida implicitamente em cada chamada.\nO novo array doubled contém [2, 4, 6, 8]. É esse array que console.log apresenta. O array numbers continua a ser [1, 2, 3, 4].",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 4
+      }
+    ],
+    "equivalentTo": "javascript-20"
+  },
+  {
+    "id": "explain-code-33",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Ficha 1 · Pergunta 33 — Explica o resultado da leitura das propriedades no fim do código.",
+    "code": "let a = { x: 1 };\nlet b = a;\na.x = 5;\nb = { x: 10 };\nconsole.log(a.x, b.x);",
+    "language": "javascript",
+    "options": {
+      "A": "A consola mostra 5 10. Inicialmente a e b referem o mesmo objeto. A primeira alteração modifica esse objeto e a reatribuição faz apenas b apontar para um objeto novo.",
+      "B": "A consola mostra 10 10. Como a e b partilham a referência inicial, a atribuição de um objeto a b atualiza a referência das duas variáveis.",
+      "C": "A consola mostra 5 5. A escrita em a.x atualiza o objeto partilhado e a reatribuição a b mantém a ligação de b às propriedades desse objeto.",
+      "D": "A consola mostra 1 10. A atribuição b = a guarda uma cópia e, quando b é reatribuído, a recupera o valor original da sua propriedade."
+    },
+    "answer": "A",
+    "explanation": "Com b = a, as duas variáveis passam a apontar para o mesmo objeto { x: 1 }. A escrita a.x = 5 modifica esse objeto e, nesse momento, b.x também vale 5.\nA linha seguinte substitui a referência guardada em b por um novo objeto { x: 10 }. A referência em a continua a apontar para o primeiro objeto, por isso a consola mostra 5 10.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 4
+      },
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 5
+      }
+    ],
+    "equivalentTo": "javascript-21"
+  },
+  {
+    "id": "explain-code-34",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Ficha 1 · Pergunta 34 — Explica como o servidor responde a um pedido GET a /hello/Vitor.",
+    "code": "const express = require('express');\nconst app = express();\n\napp.get('/hello/:name', (req, res) => {\n  const nome = req.params.name;\n  res.send(`Olá, ${nome}!`);\n});\n\napp.listen(3000);",
+    "language": "javascript",
+    "options": {
+      "A": "O servidor escuta na porta 3000 e trata GET /hello/Vitor. Como name pertence à query string, req.params.name fica undefined e a resposta é «Olá, undefined!».",
+      "B": "O servidor escuta na porta 3000 e trata apenas GET /hello/:name como um caminho literal. GET /hello/Vitor não encontra a rota e recebe um estado 404.",
+      "C": "O servidor escuta na porta 3000 e trata GET /hello/Vitor pela rota parametrizada. req.params.name contém Vitor e res.send devolve «Olá, Vitor!».",
+      "D": "O servidor escuta na porta 3000 e encontra a rota dinâmica. req.params.name inclui o segmento fixo hello, pelo que a resposta é «Olá, hello/Vitor!»."
+    },
+    "answer": "C",
+    "explanation": "require carrega o Express, express() cria a aplicação e app.listen(3000) inicia o servidor na porta 3000.\napp.get regista um manipulador para pedidos GET. O segmento :name é dinâmico. Para /hello/Vitor, req.params.name vale Vitor. A interpolação insere esse valor no texto e res.send envia «Olá, Vitor!» ao cliente.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 5
+      },
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 22
+      }
+    ],
+    "equivalentTo": "backend-11"
+  },
+  {
+    "id": "explain-code-35",
+    "topic": "html",
+    "difficulty": "facil",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Que marcadores e níveis de lista aparecem com os estilos predefinidos do navegador?",
+    "code": "<ol>\n  <li>Preparar</li>\n  <li>Montar\n    <ul>\n      <li>Terminais</li>\n      <li>Cabos</li>\n    </ul>\n  </li>\n  <li>Testar</li>\n</ol>",
+    "language": "html",
+    "options": {
+      "A": "Preparar e Montar recebem 1 e 2. Terminais e Cabos recebem marcas da lista interna e Testar recebe 5, porque todos os li contam na numeração exterior.",
+      "B": "Preparar, Montar e Testar recebem 1, 2 e 3. Terminais e Cabos aparecem dentro de Montar com marcas, pois pertencem à lista ul interna.",
+      "C": "Preparar, Montar e Testar recebem 1, 2 e 3. Terminais e Cabos recebem uma numeração própria de 1 e 2, herdada da lista ol exterior.",
+      "D": "Preparar e Montar recebem 1 e 2. Terminais e Cabos recebem marcas e Testar reinicia em 1, porque fechar a lista interna inicia outra sequência."
+    },
+    "answer": "B",
+    "explanation": "A lista ol numera os seus três itens irmãos. O segundo item contém a lista ul, que tem dois itens próprios e usa marcas em vez de números. Os itens internos pertencem a Montar e ficam fora da sequência numérica da lista exterior.",
+    "sources": [
+      {
+        "pdf": "aula01b_HTML.pdf",
+        "page": 10
+      }
+    ]
+  },
+  {
+    "id": "explain-code-36",
+    "topic": "html",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Qual é o comportamento ao enviar primeiro «12» e depois «012» neste formulário?",
+    "code": "<form action=\"/pesquisa\" method=\"GET\">\n  <label for=\"codigo\">Código</label>\n  <input id=\"codigo\" name=\"codigo\" pattern=\"[0-9]{3}\" required>\n  <button type=\"submit\">Pesquisar</button>\n</form>",
+    "language": "html",
+    "options": {
+      "A": "O navegador bloqueia 12 porque pattern exige três dígitos. Aceita 012 e envia o valor como texto no URL /pesquisa?codigo=012.",
+      "B": "O navegador aceita 12 porque required só exige um valor. Também aceita 012, acrescentando cada valor ao URL no pedido correspondente.",
+      "C": "O navegador bloqueia 12 e 012. O primeiro tem dois dígitos e o segundo é convertido no número 12 antes da validação de pattern.",
+      "D": "O navegador bloqueia 12 e aceita 012. No pedido GET conserva /pesquisa sem parâmetros e envia codigo=012 no corpo do pedido."
+    },
+    "answer": "A",
+    "explanation": "Sem um atributo type, o campo é de texto e preserva o zero inicial. required exige um valor, e pattern exige que o valor completo seja composto por exatamente três dígitos.\nA validação nativa bloqueia 12. Com 012, method=\"GET\" envia o par nome-valor no URL, usando codigo, o name do campo.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 11
+      },
+      {
+        "pdf": "aula01.pdf",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "explain-code-37",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Onde ficam dois div filhos diretos de .painel, assumindo o modo de escrita habitual e sem outros estilos?",
+    "code": ".painel {\n  display: flex;\n  flex-direction: column;\n  justify-content: flex-end;\n  align-items: center;\n  width: 180px;\n  height: 200px;\n}\n.painel > div { width: 60px; height: 30px; }",
+    "language": "css",
+    "options": {
+      "A": "Ficam empilhados no topo e centrados na horizontal, porque justify-content: flex-end só desloca os itens se o eixo principal for uma linha.",
+      "B": "Ficam lado a lado, encostados à direita e centrados na vertical, porque justify-content move a fila na horizontal e align-items atua na vertical.",
+      "C": "Ficam empilhados e centrados na vertical, encostados à direita na horizontal, porque justify-content atua na largura e align-items atua na altura.",
+      "D": "Ficam empilhados no fundo e centrados na horizontal, porque o eixo principal é vertical e o transversal é horizontal."
+    },
+    "answer": "D",
+    "explanation": "flex-direction: column orienta o eixo principal de cima para baixo neste cenário. justify-content: flex-end leva o conjunto dos blocos para o fim desse eixo, no fundo do painel. align-items: center centra cada bloco no eixo transversal, na horizontal.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 23
+      },
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 34
+      },
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 37
+      }
+    ]
+  },
+  {
+    "id": "explain-code-38",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Que cor terão os parágrafos «Dentro» e «Fora», com estas regras como únicos estilos da página?",
+    "code": "<section class=\"alerta\"><p>Dentro</p></section>\n<p>Fora</p>\n<style>\n:root { --tinta: blue; }\n.alerta { --tinta: red; }\np { color: var(--tinta); }\n</style>",
+    "language": "html",
+    "options": {
+      "A": "«Dentro» e «Fora» ficam azuis porque var(--tinta) obtém sempre a declaração feita em :root, mesmo dentro de uma secção que a redefine.",
+      "B": "«Dentro» e «Fora» ficam vermelhos porque a declaração de --tinta em .alerta aparece depois da declaração azul e substitui-a em todo o documento.",
+      "C": "«Dentro» fica vermelho e «Fora» fica azul, porque cada parágrafo usa o --tinta que herda do seu contexto ao calcular color.",
+      "D": "«Dentro» fica azul e «Fora» vermelho, porque o valor de .alerta só chega aos elementos irmãos que aparecem após a secção."
+    },
+    "answer": "C",
+    "explanation": "O valor inicial de --tinta é azul em :root e as propriedades personalizadas deste tipo são herdadas. A secção .alerta redefine --tinta para vermelho, transmitindo-o ao parágrafo «Dentro». O parágrafo «Fora» permanece fora desse ramo e herda azul. A regra p resolve var(--tinta) separadamente em cada parágrafo.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 50
+      }
+    ]
+  },
+  {
+    "id": "explain-code-39",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Que linhas aparecem na consola, pela ordem em que são escritas?",
+    "code": "function mostrarTotal(a, b) {\n  console.log(a + b);\n}\nconst total = mostrarTotal(2, 3);\nconsole.log(total);",
+    "language": "javascript",
+    "options": {
+      "A": "Aparece 5 e depois 5. O primeiro registo usa os argumentos da função e a variável recebe implicitamente o resultado da última expressão.",
+      "B": "Aparece 5 e depois undefined. A função escreve a soma, e a chamada devolve undefined porque a função termina sem return.",
+      "C": "Aparece undefined e depois 5. A atribuição lê o resultado antes de a função escrever na consola, pelo que a escrita da soma é posterior.",
+      "D": "Aparece apenas 5. A função escreve a soma e a segunda chamada à consola é ignorada, porque total não tem um valor devolvido."
+    },
+    "answer": "B",
+    "explanation": "Para calcular o valor a atribuir a total, JavaScript chama mostrarTotal(2, 3). Dentro da função, console.log(a + b) escreve 5. Ao terminar sem return, a função devolve undefined, que é atribuído a total. A última linha escreve esse undefined.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 23
+      },
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 24
+      }
+    ]
+  },
+  {
+    "id": "explain-code-40",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Qual é o total escrito ao percorrer este array de objetos?",
+    "code": "const notas = [\n  { valor: 8, entregue: true },\n  { valor: 7, entregue: false },\n  { valor: 12, entregue: true }\n];\nlet total = 0;\nfor (const nota of notas) {\n  if (nota.entregue) {\n    total = total + nota.valor;\n  }\n}\nconsole.log(total);",
+    "language": "javascript",
+    "options": {
+      "A": "A consola mostra 20. O ciclo percorre os objetos do array e acrescenta 8 e 12 ao acumulador, porque só essas notas têm entregue com valor true.",
+      "B": "A consola mostra 27. O ciclo percorre os objetos e o if aceita todas as notas, porque a propriedade entregue existe mesmo quando contém false.",
+      "C": "A consola mostra 0. O ciclo percorre os índices do array e nota.entregue fica undefined para cada índice, impedindo qualquer soma.",
+      "D": "A consola mostra 12. O ciclo ignora a nota por entregar, mas a variável total passa a guardar apenas a última nota entregue."
+    },
+    "answer": "A",
+    "explanation": "for...of percorre os elementos, por isso nota representa um objeto em cada iteração. A primeira nota altera total de 0 para 8. A segunda tem entregue igual a false, por isso o bloco é ignorado. A última acrescenta 12 a 8 e a consola mostra 20.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 28
+      },
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 41
+      },
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "explain-code-41",
+    "topic": "dom",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Que texto fica visível após dois cliques em «Somar», um em «Repor» e outro em «Somar»?",
+    "code": "<button id=\"somar\">Somar</button>\n<button id=\"repor\">Repor</button>\n<p id=\"visor\">0</p>\n<script>\n  const visor = document.getElementById(\"visor\");\n  let pontos = 0;\n  document.getElementById(\"somar\").addEventListener(\"click\", () => {\n    pontos = pontos + 2;\n    visor.textContent = pontos;\n  });\n  document.getElementById(\"repor\").addEventListener(\"click\", () => {\n    visor.textContent = 0;\n  });\n</script>",
+    "language": "html",
+    "options": {
+      "A": "Fica 2. O clique em Repor atualiza o texto e repõe automaticamente a variável pontos, pelo que Somar volta a acrescentar dois a zero.",
+      "B": "Fica 4. O clique em Repor limpa o texto e o clique seguinte volta a mostrar o valor guardado em pontos antes desse último clique.",
+      "C": "Fica 0. O clique em Repor substitui o parágrafo e o manipulador de Somar perde a referência para o visor que está no documento.",
+      "D": "Fica 6. Repor altera o texto do parágrafo, mantendo pontos em 4. O último clique soma 2 ao valor guardado e atualiza o visor."
+    },
+    "answer": "D",
+    "explanation": "Os primeiros cliques fazem pontos e o visor passar de 0 para 2 e depois para 4. O manipulador de Repor só escreve 0 em textContent. A variável pontos conserva 4. O último clique incrementa pontos para 6 e escreve esse valor no mesmo parágrafo.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 17
+      },
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 32
+      },
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 35
+      }
+    ]
+  },
+  {
+    "id": "explain-code-42",
+    "topic": "dom",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Neste documento, qual é a consequência do seletor usado para obter a mensagem?",
+    "code": "<p id=\"aviso\">A aguardar</p>\n<script>\n  const aviso = document.getElementById(\"#aviso\");\n  aviso.textContent = \"Pronto\";\n  console.log(\"Atualizado\");\n</script>",
+    "language": "html",
+    "options": {
+      "A": "O parágrafo mostra «Pronto» e a consola regista «Atualizado», porque getElementById interpreta #aviso como um seletor de ID.",
+      "B": "O parágrafo mantém «A aguardar» e a consola regista «Atualizado», porque a escrita em textContent é ignorada se a pesquisa não encontrar o elemento.",
+      "C": "O parágrafo mantém «A aguardar» e a consola regista um TypeError antes de chegar a «Atualizado», pois getElementById devolve null neste caso.",
+      "D": "O parágrafo mantém «A aguardar» e a consola regista um SyntaxError na pesquisa, porque getElementById rejeita o carácter # no argumento."
+    },
+    "answer": "C",
+    "explanation": "getElementById recebe o identificador literal, neste caso deveria receber \"aviso\". Procura um elemento com o ID \"#aviso\" e devolve null. Tentar aceder a textContent em null lança TypeError, interrompe o script e impede o registo «Atualizado». O texto mantém-se «A aguardar».",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 10
+      },
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "explain-code-43",
+    "topic": "react",
+    "difficulty": "facil",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Assumindo que Horario é montado, que texto aparece em cada parágrafo?",
+    "code": "function Linha(props) {\n  return <p>{props.nome}: {props.horas + 1} h</p>;\n}\n\nfunction Horario() {\n  return (\n    <section>\n      <Linha nome=\"CSS\" horas={2} />\n      <Linha nome=\"React\" horas={4} />\n    </section>\n  );\n}",
+    "language": "jsx",
+    "options": {
+      "A": "Aparecem «CSS: 2 h» e «React: 4 h», porque os atributos definem o texto final e a expressão no filho conserva o valor recebido.",
+      "B": "Aparecem «CSS: 3 h» e «React: 5 h», porque cada chamada fornece o seu conjunto de props e a expressão JSX adiciona 1 ao número correspondente.",
+      "C": "Aparecem «CSS: 21 h» e «React: 41 h», porque JSX converte horas em texto ao passar o atributo, pelo que + concatena os algarismos.",
+      "D": "Aparecem «CSS: 5 h» e «React: 5 h», porque as chamadas reutilizam Linha e ambas acabam a ler as horas da última chamada."
+    },
+    "answer": "B",
+    "explanation": "Cada utilização de Linha recebe o seu próprio conjunto de props. As chavetas em horas={2} e horas={4} passam números. No JSX de Linha, {props.horas + 1} calcula 3 e 5 para as duas instâncias. A prop nome fornece o rótulo em cada parágrafo.",
+    "sources": [
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 13
+      },
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 14
+      }
+    ]
+  },
+  {
+    "id": "explain-code-44",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Assume que App é montado e que useState está importado. Que números são apresentados inicialmente e após um clique no segundo botão?",
+    "code": "function Contador(props) {\n  const [total, setTotal] = useState(props.inicio);\n  return <button onClick={() => setTotal(total + 1)}>{total}</button>;\n}\n\nfunction App() {\n  return (\n    <section>\n      <Contador inicio={1} />\n      <Contador inicio={4} />\n    </section>\n  );\n}",
+    "language": "jsx",
+    "options": {
+      "A": "Começa com 1 e 4 e passa para 1 e 5. As instâncias têm estado independente e o clique chama o setter da segunda instância.",
+      "B": "Começa com 1 e 4 e passa para 2 e 5. As instâncias começam com props diferentes, mas o manipulador partilhado atualiza o estado de ambas.",
+      "C": "Começa com 1 e 4 e mantém esses números. Ao renderizar após o clique, useState volta sempre a aplicar props.inicio.",
+      "D": "Começa com 1 e 1 e passa para 1 e 2. A primeira chamada define o estado inicial usado pelas duas instâncias de Contador."
+    },
+    "answer": "A",
+    "explanation": "Cada instância de Contador tem o próprio estado, inicializado a partir da respetiva prop inicio. A função associada ao botão do segundo contador calcula 4 + 1 e chama o seu setTotal. React volta a renderizar esse contador com 5, e o primeiro continua a apresentar 1.",
+    "sources": [
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 3
+      },
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 5
+      },
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 7
+      },
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 14
+      }
+    ]
+  },
+  {
+    "id": "explain-code-45",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Assume que TotalNotas é montado com os hooks e axios disponíveis, sem Strict Mode. O que se vê antes e depois de um carregamento bem-sucedido de duas notas?",
+    "code": "function TotalNotas() {\n  const [notas, setNotas] = useState([]);\n  useEffect(() => {\n    axios.get(\"/notas\").then(resposta => setNotas(resposta.data));\n  }, []);\n  return <p>Total: {notas.length}</p>;\n}",
+    "language": "jsx",
+    "options": {
+      "A": "Vê-se «Total: 2» desde a primeira renderização, porque useEffect aguarda a resposta antes de permitir que o componente devolva o JSX.",
+      "B": "Vê-se «Total: 0» e depois «Total: 2», mas o pedido repete-se sempre que setNotas provoca uma nova renderização.",
+      "C": "Vê-se «Total: 0» inicialmente e depois «Total: 2». O efeito inicia o pedido após a montagem e a resposta atualiza o estado sem repetir o efeito por essa atualização.",
+      "D": "Vê-se sempre «Total: 0», porque o array de dependências vazio impede a execução do pedido tanto após a montagem como após a atualização."
+    },
+    "answer": "C",
+    "explanation": "A primeira renderização lê o array vazio e mostra «Total: 0». Após a montagem, o efeito inicia o pedido. A função passada a then recebe a resposta e chama setNotas com o array de duas notas.\nA atualização do estado provoca nova renderização com «Total: 2». As dependências vazias fazem com que a atualização, por si só, não volte a executar este efeito.",
+    "sources": [
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 3
+      },
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 13
+      },
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 14
+      }
+    ]
+  },
+  {
+    "id": "explain-code-46",
+    "topic": "web",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Que estado, tipo de conteúdo e corpo recebe um cliente que faz GET /estado a este servidor Node.js?",
+    "code": "const http = require(\"node:http\");\nconst server = http.createServer((req, res) => {\n  res.writeHead(200, { \"Content-Type\": \"text/plain\" });\n  res.end(\"Disponível\");\n});\nserver.listen(3000);",
+    "language": "javascript",
+    "options": {
+      "A": "Recebe 200 e text/plain, com corpo vazio, porque res.end apenas termina a resposta e seria necessário chamar res.write antes.",
+      "B": "Recebe 200 e text/plain, com o corpo «Disponível», porque writeHead define o estado e o cabeçalho, e end envia o texto e conclui a resposta.",
+      "C": "Recebe 200 e application/json, com o corpo «Disponível», porque o servidor nativo escolhe JSON para respostas que recebem uma string.",
+      "D": "Recebe 404 e corpo vazio, porque createServer só aceita o caminho / enquanto não houver uma rota explícita para /estado."
+    },
+    "answer": "B",
+    "explanation": "http.createServer regista uma função chamada para cada pedido e o código não faz distinção entre caminhos. writeHead(200, ...) escreve o estado 200 e define Content-Type como text/plain. end(\"Disponível\") envia o texto no corpo e encerra a resposta.",
+    "sources": [
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 10
+      },
+      {
+        "pdf": "aula01.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "explain-code-47",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "codigo",
+    "category": "explain",
+    "prompt": "Assume que app é uma aplicação Express em execução. Como responde a dois pedidos DELETE consecutivos a /notas/2?",
+    "code": "let notas = [{ id: 1 }, { id: 2 }];\napp.delete(\"/notas/:id\", (req, res) => {\n  const id = Number(req.params.id);\n  const restantes = notas.filter(nota => nota.id !== id);\n  if (restantes.length === notas.length) {\n    return res.status(404).end();\n  }\n  notas = restantes;\n  res.status(204).end();\n});",
+    "language": "javascript",
+    "options": {
+      "A": "Responde 404 nas duas vezes, porque req.params.id é uma string e a comparação estrita nunca a iguala ao id numérico guardado nas notas.",
+      "B": "Responde 204 nas duas vezes, porque filter apenas produz outro array e a coleção original usada no pedido seguinte continua a conter a nota 2.",
+      "C": "Responde 204 e depois 404. Na primeira vez o array guardado em notas é atualizado sem a nota 2. Na segunda, filter já não remove qualquer elemento.",
+      "D": "Responde 404 e depois 204. O primeiro pedido deteta que o comprimento mudou e o segundo confirma que a nova lista já está gravada."
+    },
+    "answer": "C",
+    "explanation": "Number converte o parâmetro \"2\" para 2 antes da comparação. No primeiro pedido, filter exclui a nota 2, notas passa a conter apenas a nota 1 e a resposta é 204 sem corpo.\nNo segundo pedido, nenhum elemento é removido. Os comprimentos coincidem, a função responde 404 sem corpo e return termina esse processamento.",
+    "sources": [
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 24
+      },
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 17
+      },
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 9
+      }
+    ]
+  }
+]

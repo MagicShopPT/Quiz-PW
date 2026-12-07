@@ -10,6 +10,13 @@ export const TOPICS = [
 
 export const DIFFICULTIES = { facil: 'Fácil', media: 'Média', dificil: 'Difícil' }
 export const TYPES = { teoria: 'Teoria', codigo: 'Leitura de código', pratica: 'Aplicação prática' }
+export const CATEGORIES = {
+  multiple: 'Escolha Múltipla',
+  trueFalse: 'Verdadeiro/Falso com Justificação',
+  open: 'Perguntas Abertas Adaptadas',
+  explain: 'Explicar Código',
+  mixed: 'Misto',
+}
 export const MODES = {
   study: { label: 'Estudo', symbol: '▤', description: 'Responde e lê a explicação logo a seguir.' },
   exam: { label: 'Frequência', symbol: '◷', description: 'Simula a prova e consulta a correção no fim.' },
@@ -32,6 +39,18 @@ export function getWrongQuestionIds({ history, wrongIds }) {
     }
   }
   return [...ids]
+}
+
+export function questionCategory(question) {
+  return question.category ?? 'multiple'
+}
+
+export function questionsForCategory(pool, category) {
+  if (category === 'mixed') {
+    const equivalents = new Set(pool.map(question => question.equivalentTo))
+    return pool.filter(question => !equivalents.has(question.id))
+  }
+  return pool.filter(question => questionCategory(question) === category)
 }
 
 export function eligibleQuestions(bank, { topics, difficulty, mode, reviewMode }, wrongIds = []) {
@@ -67,7 +86,7 @@ export function getTopicResults(history) {
   return topics
 }
 
-export function selectQuestions(pool, count, { mode, reviewMode }, topicResults, random = Math.random) {
+export function selectQuestions(pool, count, { mode, reviewMode, category }, topicResults, random = Math.random) {
   const ordered = shuffle(pool, random)
   if (mode === 'review' && reviewMode !== 'general') {
     const rate = topic => {
@@ -77,7 +96,19 @@ export function selectQuestions(pool, count, { mode, reviewMode }, topicResults,
     }
     ordered.sort((first, second) => rate(first.topic) - rate(second.topic))
   }
-  return ordered.slice(0, count).map(question => ({
+  let selected = ordered.slice(0, count)
+  if (category === 'mixed') {
+    const categorySizes = new Map()
+    const byRound = ordered.map(question => {
+      const format = questionCategory(question)
+      const round = categorySizes.get(format) ?? 0
+      categorySizes.set(format, round + 1)
+      return { question, round }
+    }).sort((first, second) => first.round - second.round)
+    const selectedIds = new Set(byRound.slice(0, count).map(({ question }) => question.id))
+    selected = ordered.filter(question => selectedIds.has(question.id))
+  }
+  return selected.map(question => ({
     ...question,
     optionOrder: shuffle(LETTERS, random),
   }))

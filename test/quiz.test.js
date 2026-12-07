@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { EXAM_COUNTS, LETTERS, TOPICS, addResult, eligibleQuestions, getClock, getTopicResults, getWrongQuestionIds, makeResult, selectQuestions } from '../src/quiz.js'
+import { bank } from '../src/bank.js'
+import { CATEGORIES, EXAM_COUNTS, LETTERS, TOPICS, addResult, eligibleQuestions, getClock, getTopicResults, getWrongQuestionIds, makeResult, questionCategory, questionsForCategory, selectQuestions } from '../src/quiz.js'
 
-const bank = TOPICS.flatMap(topic => JSON.parse(readFileSync(new URL(`../src/data/${topic.id}.json`, import.meta.url))))
 const at = 100_000
 const sessionWith = (questions, mode = 'exam') => ({ id: 'sessão-1', mode, questions, startedAt: at, deadline: at + 60_000 })
 const deterministic = () => .15
@@ -12,6 +11,7 @@ const mistakes = { mode: 'review', reviewMode: 'mistakes' }
 const reinforce = { mode: 'review', reviewMode: 'reinforce' }
 const general = { mode: 'review', reviewMode: 'general' }
 const allTopics = TOPICS.map(topic => topic.id)
+const individualCategories = Object.keys(CATEGORIES).filter(category => category !== 'mixed')
 
 test('todos os modos de frequência respeitam o número de perguntas e não repetem identificadores', () => {
   for (const count of EXAM_COUNTS) {
@@ -129,4 +129,59 @@ test('o relógio não desconta duas vezes nem avança depois do prazo', () => {
   assert.deepEqual(getClock(session, at + 60_000), { elapsed: 60, remaining: 0, expired: true })
   assert.deepEqual(getClock(session, at + 90_000), { elapsed: 60, remaining: 0, expired: true })
   assert.deepEqual(getClock({ ...session, deadline: null }, at + 90_000), { elapsed: 90, remaining: null, expired: false })
+})
+
+test('as quatro categorias podem ser filtradas e corrigidas nos três modos', () => {
+  assert.equal(questionsForCategory(bank, 'multiple').length, 130)
+  for (const mode of [{ mode: 'study' }, exam, mistakes]) {
+    for (const category of individualCategories) {
+      const sample = questionsForCategory(bank, category).find(question => question.difficulty === 'media')
+      const config = { ...mode, category, topics: [sample.topic], difficulty: sample.difficulty }
+      const pool = questionsForCategory(eligibleQuestions(bank, config, [sample.id]), category)
+      const [question] = selectQuestions(pool, 1, config, {}, deterministic)
+      assert.equal(questionCategory(question), category)
+      assert.equal(question.topic, sample.topic)
+      assert.equal(question.difficulty, sample.difficulty)
+      if (mode === mistakes) assert.equal(question.id, sample.id)
+      const session = sessionWith([question], mode.mode)
+      assert.equal(makeResult(session, { [question.id]: question.answer }, at).correct, 1)
+    }
+  }
+})
+
+test('o modo Misto equilibra os tipos e redistribui a seleção quando um se esgota', () => {
+  const config = { ...exam, category: 'mixed' }
+  const pool = questionsForCategory(bank, 'mixed')
+  const distribution = questions => individualCategories.map(category => questionsForCategory(questions, category).length)
+  const balanced = selectQuestions(pool, 30, config, {}, deterministic)
+  assert.deepEqual(distribution(balanced).sort(), [7, 7, 8, 8])
+  assert.equal(new Set(balanced.map(question => question.id)).size, 30)
+
+  const smallerPool = [...questionsForCategory(pool, 'multiple'), ...questionsForCategory(pool, 'explain').slice(0, 2)]
+  const sparse = selectQuestions(smallerPool, 10, config, {}, deterministic)
+  assert.deepEqual(distribution(sparse), [8, 0, 0, 2])
+})
+
+test('o modo Misto exclui variantes equivalentes quando os exercícios da Ficha 1 estão disponíveis', () => {
+  const mixed = new Set(questionsForCategory(bank, 'mixed').map(question => question.id))
+  const originals = questionsForCategory(bank, 'multiple')
+  for (const exercise of questionsForCategory(bank, 'explain').filter(question => question.equivalentTo)) {
+    const original = originals.find(question => question.id === exercise.equivalentTo)
+    assert(mixed.has(exercise.id))
+    assert(!mixed.has(original.id))
+    assert.deepEqual(questionsForCategory([original], 'mixed'), [original])
+  }
+})
+
+test('a revisão Mista escolhe as perguntas de maior prioridade dentro de cada categoria', () => {
+  const pool = questionsForCategory(bank, 'mixed').filter(question => ['css', 'javascript'].includes(question.topic))
+  const config = { ...reinforce, category: 'mixed' }
+  const results = { css: { correct: 1, total: 4 }, javascript: { correct: 3, total: 4 } }
+  const questions = selectQuestions(pool, 8, config, results, deterministic)
+  for (const category of individualCategories) {
+    const availableInCss = questionsForCategory(pool, category).filter(question => question.topic === 'css').length
+    const chosen = questionsForCategory(questions, category)
+    assert.equal(chosen.filter(question => question.topic === 'css').length, Math.min(availableInCss, chosen.length))
+  }
+  assert.equal(questions[0].topic, 'css')
 })

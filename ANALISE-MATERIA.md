@@ -23,7 +23,7 @@ Foram inventariados recursivamente os 13 PDF de `materia/`. As referências usam
 - As questões 1 a 13 pedem uma escolha entre quatro opções sobre HTML, CSS, JS, DOM, React, armazenamento de palavras-passe, Node.js e HTTP (pp. 1–2). O nível vai de reconhecimento direto de propriedades e métodos até à distinção entre conceitos próximos.
 - As questões 14 a 23 pedem que se justifique uma afirmação sobre HTML, Flexbox, referências em JavaScript, DOM, React, Node.js e a ordem de rotas e middleware (pp. 2–3). As questões 24 a 30 passam para explicações abertas sobre CSS, DOM, assincronia, formulários React e Express/REST (pp. 3–4).
 - As questões 31 a 34 pedem a leitura de uma transição CSS, de `map`, de uma mutação seguida de reatribuição e de uma rota parametrizada Express (pp. 4–5). As questões 35 e 36 pedem escrever um seletor de filhos diretos e implementar uma rota POST com validação (p. 5). Estes formatos distinguem aplicação prática de memorização.
-- O banco adapta os formatos abertos e práticos a uma escolha única com explicação. Algumas perguntas são inspiradas pela Ficha 1 e incluem essa referência. São perguntas de treino criadas para esta aplicação.
+- O banco inclui as perguntas 31 a 34 em **Explicar Código**, com os excertos da Ficha 1 na formatação fornecida no pedido. A categoria acrescenta 13 exercícios de interpretação inspirados nas aulas, com referências às páginas que cobrem cada conceito. As categorias Verdadeiro/Falso com Justificação e Perguntas Abertas Adaptadas apresentam quatro textos de resposta, dos quais um é tecnicamente correto e completo.
 
 ## Limitações de leitura
 

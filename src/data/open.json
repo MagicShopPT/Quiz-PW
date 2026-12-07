@@ -1,0 +1,350 @@
+[
+  {
+    "id": "open-1",
+    "topic": "web",
+    "difficulty": "media",
+    "type": "pratica",
+    "category": "open",
+    "prompt": "Um pedido de leitura deve indicar que o cliente prefere JSON. Explica como o cliente comunica isso e como distingue o formato que o servidor enviou.",
+    "options": {
+      "A": "O cliente usa Content-Type para pedir JSON e o servidor devolve Accept para indicar o formato que escolheu.",
+      "B": "O cliente usa Accept no pedido para indicar a preferência por JSON e lê Content-Type na resposta para saber o formato efetivamente enviado.",
+      "C": "O cliente usa Accept no pedido e verifica se o estado é 200, porque esse estado confirma que o corpo recebido está em JSON.",
+      "D": "O cliente usa Content-Type no pedido e lê esse mesmo cabeçalho na resposta. O formato enviado num pedido de leitura vincula o servidor."
+    },
+    "answer": "B",
+    "explanation": "Accept descreve os formatos que o cliente aceita. A resposta usa Content-Type para identificar a representação enviada. Um código de sucesso indica o resultado do pedido e pode acompanhar respostas de formatos diferentes.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 5
+      },
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 21
+      }
+    ]
+  },
+  {
+    "id": "open-2",
+    "topic": "html",
+    "difficulty": "facil",
+    "type": "pratica",
+    "category": "open",
+    "prompt": "Um site pequeno tem páginas separadas para os serviços e para o contacto. Como organizarias a navegação para que os visitantes consigam passar diretamente entre as páginas?",
+    "options": {
+      "A": "Reutilizaria um nav com ligações relativas que identificam cada ficheiro, como services.html e contact.html, em todas as páginas ao mesmo nível.",
+      "B": "Colocaria um nav com as mesmas ligações em cada página, usando #services e #contact para que o navegador procure automaticamente os ficheiros correspondentes.",
+      "C": "Reutilizaria as duas ligações em todas as páginas, com o mesmo href index.html, pois o texto visível escolhe qual ficheiro o navegador carrega.",
+      "D": "Colocaria o nav apenas na página inicial e acrescentaria id=\"nav\" às outras páginas, pois esse identificador importa as ligações da página inicial."
+    },
+    "answer": "A",
+    "explanation": "O elemento nav identifica a área de navegação. Cada a precisa de um href que aponte para o ficheiro a abrir. Se todas as páginas estiverem na mesma pasta, ligações relativas como contact.html podem ser reutilizadas em todas elas. Um fragmento iniciado por # identifica uma posição num documento.",
+    "sources": [
+      {
+        "pdf": "Enunciado_Modulo01_HTML.pdf",
+        "page": 6
+      },
+      {
+        "pdf": "aula01b_HTML.pdf",
+        "page": 12
+      }
+    ]
+  },
+  {
+    "id": "open-3",
+    "topic": "html",
+    "difficulty": "media",
+    "type": "pratica",
+    "category": "open",
+    "prompt": "Um formulário pede telefone e e-mail. Como separarias a escolha do tipo de campo da regra de preenchimento obrigatório?",
+    "options": {
+      "A": "Usaria type=\"text\" e required nos dois campos, porque a etiqueta visível informa o navegador do formato que deve validar.",
+      "B": "Usaria type=\"tel\" e type=\"email\" sem required nos dois campos, porque os tipos de contacto já tornam os valores obrigatórios.",
+      "C": "Usaria type=\"tel\" e type=\"email\" com required nos dois campos, assumindo que tel também valida automaticamente um formato telefónico universal.",
+      "D": "Usaria type=\"tel\" e type=\"email\" e aplicaria required a cada campo obrigatório. Se for preciso impor um formato telefónico específico, usaria também pattern."
+    },
+    "answer": "D",
+    "explanation": "type identifica o tipo do campo. email tem validação de formato incorporada, ao passo que tel não impõe um formato telefónico universal. required exige preenchimento em cada campo que o declare, e pattern pode acrescentar uma regra de formato ao telefone.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 11
+      },
+      {
+        "pdf": "aula01.pdf",
+        "page": 12
+      },
+      {
+        "pdf": "Enunciado_Modulo01_HTML.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "open-4",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "pratica",
+    "category": "open",
+    "prompt": "Como distinguirias a especificidade da cascata ao explicar qual de duas regras de classe concorrentes prevalece?",
+    "options": {
+      "A": "A especificidade corresponde à ordem das regras no ficheiro. A cascata conta as classes do seletor para escolher sempre a regra mais longa.",
+      "B": "A especificidade do seletor com mais classes aumenta se a regra vier mais tarde. A cascata ignora regras que usem a mesma propriedade.",
+      "C": "A especificidade compara o peso dos seletores. A cascata usa esse peso entre regras comparáveis e, em condições iguais, a última declaração prevalece.",
+      "D": "A especificidade só intervém em seletores com ID. A cascata combina os valores das duas regras de classe pela ordem em que foram declaradas."
+    },
+    "answer": "C",
+    "explanation": "A especificidade é um dos critérios da cascata. Por exemplo, .aviso.urgente tem mais especificidade do que .aviso. Se duas regras do mesmo contexto e com a mesma importância têm peso igual, como .aviso e .urgente, a ordem no CSS desempata.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 3
+      },
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 17
+      },
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "open-5",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "pratica",
+    "category": "open",
+    "prompt": "Um painel deve manter a largura visível declarada mesmo quando se acrescenta preenchimento e borda. Como configurarias o modelo de caixa e o que acontece ao espaço interno?",
+    "options": {
+      "A": "Usaria border-box. Preenchimento e borda entram na largura declarada, deixando menos espaço de conteúdo, e a margem fica no exterior.",
+      "B": "Usaria content-box. A largura declarada já inclui o preenchimento e a borda, que reduzem o conteúdo sem alterar a largura visível.",
+      "C": "Usaria border-box. A largura declarada inclui a margem e a borda, mas o preenchimento é acrescentado no exterior da caixa.",
+      "D": "Usaria content-box. A margem absorve o preenchimento e a borda automaticamente, mantendo a largura exterior igual à largura de conteúdo."
+    },
+    "answer": "A",
+    "explanation": "Com border-box, width define a largura até à borda exterior. O conteúdo ocupa o espaço que resta depois de descontar a borda e o preenchimento. A margem continua fora dessa largura. Com content-box, width aplica-se ao conteúdo e os restantes componentes acrescentam largura.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 3
+      },
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 7
+      },
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "id": "open-6",
+    "topic": "javascript",
+    "difficulty": "facil",
+    "type": "pratica",
+    "category": "open",
+    "prompt": "Uma função deve calcular um preço para que outra instrução o possa reutilizar sem escrever nada na consola. Como organizarias os parâmetros e o resultado?",
+    "options": {
+      "A": "Passaria os dados por parâmetros e calcularia o preço numa variável local. O nome da variável local passa a estar acessível logo após a chamada.",
+      "B": "Passaria os dados por parâmetros e usaria return para devolver o preço. A instrução que chama a função pode guardar o valor numa variável própria.",
+      "C": "Passaria os dados por parâmetros e deixaria o cálculo como última instrução de uma função convencional. Essa expressão torna-se automaticamente o resultado da chamada.",
+      "D": "Passaria os dados por parâmetros e devolveria a expressão console.log(preco), que disponibiliza o número ao resto do programa sem escrever na consola."
+    },
+    "answer": "B",
+    "explanation": "Os parâmetros recebem os valores de entrada da função. return entrega o resultado ao código que chamou a função. Esse código pode guardá-lo ou usá-lo numa expressão. Uma variável local fica no seu próprio âmbito, e console.log destina-se a apresentar dados.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 23
+      },
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 24
+      },
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 25
+      }
+    ]
+  },
+  {
+    "id": "open-7",
+    "topic": "dom",
+    "difficulty": "media",
+    "type": "pratica",
+    "category": "open",
+    "prompt": "Como apresentarias na página uma palavra a negrito através de código HTML guardado numa string, substituindo um texto que já está num painel?",
+    "options": {
+      "A": "Acrescentaria a string a textContent, pois o navegador converte as etiquetas que encontrar em nós HTML ao atualizar o texto.",
+      "B": "Usaria innerHTML para acrescentar a string, pois a atribuição conserva os descendentes atuais e insere a marcação depois deles.",
+      "C": "Aplicaria createElement à string inteira, pois este método transforma um fragmento HTML completo num elemento com o texto incluído.",
+      "D": "Se a string for marcação fixa e de confiança, atribuí-la-ia a innerHTML. O navegador interpreta as etiquetas e substitui os descendentes do painel."
+    },
+    "answer": "D",
+    "explanation": "A atribuição a innerHTML interpreta a marcação da string e substitui os descendentes do elemento. Por exemplo, a marcação fixa <strong>Olá</strong> cria um nó strong dentro do painel. textContent usa a string como texto literal.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 15
+      },
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 16
+      },
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "open-8",
+    "topic": "dom",
+    "difficulty": "media",
+    "type": "pratica",
+    "category": "open",
+    "prompt": "Queres aplicar a mesma alteração de estilo a todos os parágrafos de um contentor, deixando os parágrafos exteriores intactos. Como o farias?",
+    "options": {
+      "A": "Usaria querySelector(\".painel p\") e alteraria o estilo devolvido. O seletor de descendentes faz essa chamada atualizar todos os parágrafos encontrados.",
+      "B": "Usaria getElementsByClassName(\".painel p\") e percorreria o resultado, pois o método aceita qualquer seletor CSS com descendentes.",
+      "C": "Usaria querySelectorAll(\".painel p\") e percorreria a coleção, alterando o estilo de cada parágrafo encontrado.",
+      "D": "Usaria querySelectorAll(\"p\") e alteraria diretamente a propriedade style da coleção, que aplica o estilo apenas ao ramo do contentor."
+    },
+    "answer": "C",
+    "explanation": "querySelectorAll aceita o seletor CSS .painel p e devolve todos os elementos correspondentes. A alteração precisa de ser feita em cada elemento da coleção, como no exemplo com forEach da aula.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 13
+      },
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 14
+      }
+    ]
+  },
+  {
+    "id": "open-9",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "pratica",
+    "category": "open",
+    "prompt": "Como explicarias o percurso do texto num input React controlado desde que o utilizador digita um caráter até a interface apresentar a alteração?",
+    "options": {
+      "A": "O atributo defaultValue volta a ler o estado a cada renderização e o navegador chama o setter automaticamente quando o campo muda.",
+      "B": "A prop value recebe o estado. onChange lê o novo texto do evento e chama o setter. React volta a renderizar com o valor atualizado.",
+      "C": "A prop value recebe o estado e onChange escreve só no elemento do DOM. Na próxima renderização, o estado sincroniza-se automaticamente com o elemento.",
+      "D": "A prop onChange atualiza o estado só na submissão e a prop value deixa o navegador mostrar o texto por conta própria até esse momento."
+    },
+    "answer": "B",
+    "explanation": "Num campo de texto controlado, value liga o que se vê ao estado React. onChange lê e.target.value e passa-o ao setter. A atualização faz o componente voltar a renderizar e entregar o novo valor ao campo.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 4
+      },
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 7
+      },
+      {
+        "pdf": "aula06_React_cont.pdf",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "id": "open-10",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "pratica",
+    "category": "open",
+    "prompt": "Dois componentes irmãos, um editor e um resumo, devem mostrar sempre o mesmo texto. Onde guardarias o estado e como chegaria a atualização aos dois?",
+    "options": {
+      "A": "Guardaria uma cópia em cada irmão e inicializaria ambas com a mesma prop. Atualizar a cópia do editor sincroniza a do resumo porque as props iniciais coincidem.",
+      "B": "Guardaria o texto apenas no editor e passaria o setter ao resumo. Ao renderizar, o resumo pode usar o setter para ler o valor atual do editor.",
+      "C": "Guardaria o texto no pai, mas passaria os valores aos irmãos apenas na montagem. As instâncias conservam automaticamente uma ligação ao valor original da prop.",
+      "D": "Guardaria o texto no pai comum e passaria o valor aos dois filhos por props. O editor chamaria uma função recebida do pai para atualizar o estado partilhado."
+    },
+    "answer": "D",
+    "explanation": "O pai comum guarda uma única versão do texto. Quando o editor chama a função recebida, o pai atualiza esse estado. Na nova renderização, tanto o editor como o resumo recebem o mesmo valor atualizado por props.",
+    "sources": [
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 14
+      },
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 7
+      },
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "open-11",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "pratica",
+    "category": "open",
+    "prompt": "Explica como um pedido HTTP passa por um middleware de preparação e chega ao manipulador de uma rota Express.",
+    "options": {
+      "A": "O Express escolhe primeiro a rota mais específica, envia a resposta e chama os middlewares de preparação depois do envio.",
+      "B": "O middleware trata o pedido e depois usa res.send para o encaminhar à rota. A rota é escolhida apenas a partir do método HTTP.",
+      "C": "O middleware que corresponde ao pedido pode prepará-lo e chamar next(). A rota compatível com o método e o caminho pode então produzir a resposta.",
+      "D": "O Express executa todas as rotas que usam o mesmo caminho e, no fim, o middleware funde as respostas numa mensagem HTTP."
+    },
+    "answer": "C",
+    "explanation": "Express percorre as funções registadas na ordem em que foram adicionadas. Um middleware compatível pode preparar o pedido e passar o controlo com next(). O método e o caminho determinam que manipuladores de rota correspondem ao pedido. Um manipulador pode terminar a troca enviando a resposta.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 3
+      },
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 4
+      },
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 22
+      }
+    ]
+  },
+  {
+    "id": "open-12",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "pratica",
+    "category": "open",
+    "prompt": "Uma equipa quer substituir toda a representação de uma nota num pedido e alterar apenas um campo noutro. Que métodos da API REST escolherias e porquê?",
+    "options": {
+      "A": "Usaria PUT para enviar a representação de substituição e PATCH para enviar a alteração parcial ao campo.",
+      "B": "Usaria PATCH para a representação completa e PUT para enviar só o campo a alterar, porque PUT aplica diferenças ao recurso existente.",
+      "C": "Usaria PUT nos dois casos e omitiria os campos inalterados na atualização parcial, pois PUT tem sempre semântica de fusão.",
+      "D": "Usaria POST nos dois casos, porque o método de atualização não comunica se o corpo representa uma substituição ou uma alteração parcial."
+    },
+    "answer": "A",
+    "explanation": "PUT representa a substituição da representação no URI identificado. PATCH descreve alterações parciais. O formato do pedido parcial deve corresponder ao definido pela API.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 4
+      },
+      {
+        "pdf": "aula01.pdf",
+        "page": 6
+      },
+      {
+        "pdf": "aula07_NodeIntrod.pdf",
+        "page": 21
+      }
+    ]
+  }
+]

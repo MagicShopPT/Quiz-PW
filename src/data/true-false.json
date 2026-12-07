@@ -1,0 +1,330 @@
+[
+  {
+    "id": "true-false-1",
+    "topic": "web",
+    "difficulty": "facil",
+    "type": "teoria",
+    "category": "trueFalse",
+    "prompt": "Verdadeiro ou falso? Numa troca HTTP, tanto o pedido como a resposta podem ter cabeçalhos.",
+    "options": {
+      "A": "Verdadeiro. O cliente pode enviar cabeçalhos como Accept e o servidor pode devolver cabeçalhos como Content-Type.",
+      "B": "Verdadeiro. Os dois lados usam os mesmos cabeçalhos, pois a resposta devolve os cabeçalhos do pedido sem alterações.",
+      "C": "Falso. Um pedido tem só método e caminho, e os metadados são acrescentados exclusivamente na resposta.",
+      "D": "Falso. Os cabeçalhos servem para o cliente indicar preferências e deixam de ser necessários na resposta."
+    },
+    "answer": "A",
+    "explanation": "Os cabeçalhos transportam metadados em ambos os sentidos. Accept pode anunciar os formatos aceites pelo cliente, e Content-Type na resposta pode identificar o formato enviado pelo servidor.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 5
+      }
+    ]
+  },
+  {
+    "id": "true-false-2",
+    "topic": "web",
+    "difficulty": "media",
+    "type": "teoria",
+    "category": "trueFalse",
+    "prompt": "Verdadeiro ou falso? Uma resposta HTTP 404 prova que o navegador nunca chegou a contactar um servidor HTTP.",
+    "options": {
+      "A": "Verdadeiro. Um 404 é gerado localmente pelo navegador quando não consegue estabelecer comunicação.",
+      "B": "Falso. O 404 confirma que o servidor encontrou o recurso, mas precisa de o transferir para outro endereço.",
+      "C": "Falso. Um 404 é uma resposta HTTP que indica que o recurso pedido não foi encontrado, pelo que houve comunicação HTTP.",
+      "D": "Verdadeiro. O 404 pertence à classe de erros do cliente e por isso só pode ser produzido antes de o servidor receber o pedido."
+    },
+    "answer": "C",
+    "explanation": "A classe 4xx indica problemas relacionados com a satisfação do pedido. Um 404 é um estado da resposta HTTP. Distingue-se de uma falha de ligação, em que o navegador não recebe uma resposta HTTP do servidor.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 4
+      },
+      {
+        "pdf": "aula01.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "true-false-3",
+    "topic": "html",
+    "difficulty": "facil",
+    "type": "teoria",
+    "category": "trueFalse",
+    "prompt": "Verdadeiro ou falso? Uma página de perfil pode ter um <header> e um <nav> com papéis diferentes, mesmo que o segundo esteja dentro do primeiro.",
+    "options": {
+      "A": "Falso. Um nav dentro de header perde a função de navegação porque só a etiqueta exterior determina o papel do conteúdo.",
+      "B": "Verdadeiro. O header pode agrupar conteúdo introdutório e o nav identifica a área de navegação dentro desse conjunto.",
+      "C": "Falso. Um header só pode ter texto e títulos, pelo que o nav tem de ficar sempre num elemento irmão.",
+      "D": "Verdadeiro. As duas etiquetas designam o mesmo tipo de área e basta trocar a ordem para alternar o papel de todo o cabeçalho."
+    },
+    "answer": "B",
+    "explanation": "O header agrupa conteúdo introdutório de uma página ou secção. Um nav pode ficar dentro dele para marcar um conjunto de ligações de navegação. O exemplo de página semântica mostra esta composição.",
+    "sources": [
+      {
+        "pdf": "aula01.pdf",
+        "page": 9
+      },
+      {
+        "pdf": "aula01.pdf",
+        "page": 10
+      },
+      {
+        "pdf": "Enunciado_Modulo01_HTML.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "true-false-4",
+    "topic": "css",
+    "difficulty": "media",
+    "type": "teoria",
+    "category": "trueFalse",
+    "prompt": "Verdadeiro ou falso? Num contentor Flexbox, trocar flex-direction de row para column pode mudar o centro horizontal criado por justify-content: center.",
+    "options": {
+      "A": "Falso. justify-content atua na horizontal e align-items na vertical, mesmo quando se troca a direção.",
+      "B": "Verdadeiro. Alterar flex-direction deixa de aplicar justify-content porque essa propriedade só é válida com row.",
+      "C": "Falso. flex-direction altera a ordem de leitura dos itens, mas os eixos de alinhamento do contentor permanecem fixos.",
+      "D": "Verdadeiro. A direção muda o eixo principal e justify-content atua nesse eixo, que passa de horizontal para vertical no layout habitual."
+    },
+    "answer": "D",
+    "explanation": "Num documento com orientação de escrita horizontal, row usa um eixo principal horizontal e column usa um eixo principal vertical. O alinhamento no outro eixo cabe a align-items. As direções dependem dos eixos do contentor.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 2
+      },
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 23
+      },
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 34
+      },
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 37
+      }
+    ]
+  },
+  {
+    "id": "true-false-5",
+    "topic": "css",
+    "difficulty": "facil",
+    "type": "teoria",
+    "category": "trueFalse",
+    "prompt": "Verdadeiro ou falso? Uma folha de estilos externa pode ser aplicada a mais de uma página do mesmo site.",
+    "options": {
+      "A": "Verdadeiro. Basta dar às páginas a mesma estrutura HTML, pois o navegador procura estilos externos pelo nome das etiquetas.",
+      "B": "Falso. Uma folha externa fica associada ao primeiro documento que a carrega e as restantes páginas precisam de cópias.",
+      "C": "Verdadeiro. Cada documento pode ligar ao mesmo ficheiro CSS, e as regras aplicam-se aos elementos que correspondem aos seletores desse documento.",
+      "D": "Falso. Só regras escritas em style podem ser usadas em várias páginas, desde que os elementos tenham as mesmas classes."
+    },
+    "answer": "C",
+    "explanation": "Cada página pode carregar o mesmo CSS com link, usando o caminho adequado à localização do documento. O navegador avalia os seletores da folha em cada página onde ela foi carregada.",
+    "sources": [
+      {
+        "pdf": "aula02_css.pdf",
+        "page": 5
+      },
+      {
+        "pdf": "Enunciado_Modulo01_HTML.pdf",
+        "page": 6
+      }
+    ]
+  },
+  {
+    "id": "true-false-6",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "teoria",
+    "category": "trueFalse",
+    "prompt": "Verdadeiro ou falso? Em JavaScript, o mesmo operador + pode concatenar texto ou somar números.",
+    "options": {
+      "A": "Verdadeiro. Com operandos numéricos soma, mas com uma string e um número converte o número em texto e concatena.",
+      "B": "Falso. O operador + converte sempre strings que representem dígitos em números para fazer a soma.",
+      "C": "Verdadeiro. Só concatena se ambos os operandos já forem strings e uma mistura de tipos produz sempre uma soma.",
+      "D": "Falso. O operador + soma números e lança um erro de tipo sempre que um dos operandos é texto."
+    },
+    "answer": "A",
+    "explanation": "2 + 3 produz o número 5. Já \"2\" + 3 produz a string \"23\". Neste segundo caso, o número é convertido em texto antes da concatenação.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 5
+      },
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 15
+      },
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 16
+      }
+    ]
+  },
+  {
+    "id": "true-false-7",
+    "topic": "javascript",
+    "difficulty": "media",
+    "type": "teoria",
+    "category": "trueFalse",
+    "prompt": "Verdadeiro ou falso? Um if e um else associados podem executar os dois blocos numa única avaliação.",
+    "options": {
+      "A": "Verdadeiro. O else volta a verificar a condição depois de o if correr, usando os valores atualizados pelo primeiro bloco.",
+      "B": "Falso. A condição determina um dos ramos nessa avaliação. Se for verdadeira corre o if, e se for falsa corre o else.",
+      "C": "Verdadeiro. O else corre sempre a seguir ao teste, a menos que uma função tenha terminado dentro do if.",
+      "D": "Falso. O else está reservado aos casos em que ocorreu um erro ao tentar avaliar a condição do if."
+    },
+    "answer": "B",
+    "explanation": "A construção if/else escolhe um ramo antes de o executar. Alterar a variável testada no bloco if não dispara o else da mesma avaliação.",
+    "sources": [
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 28
+      },
+      {
+        "pdf": "aula03_IntJS.pdf",
+        "page": 30
+      }
+    ]
+  },
+  {
+    "id": "true-false-8",
+    "topic": "dom",
+    "difficulty": "facil",
+    "type": "teoria",
+    "category": "trueFalse",
+    "prompt": "Verdadeiro ou falso? Alterar textContent num elemento pelo DOM pode atualizar o que aparece na página sem editar o ficheiro HTML original.",
+    "options": {
+      "A": "Falso. Uma escrita no DOM só atualiza o texto visível depois de o navegador voltar a descarregar o HTML.",
+      "B": "Falso. textContent atualiza primeiro o ficheiro no servidor e a alteração só aparece depois de um novo pedido.",
+      "C": "Verdadeiro. O navegador guarda textContent no ficheiro HTML original para que a alteração permaneça disponível após recarregar.",
+      "D": "Verdadeiro. A escrita altera a árvore do documento carregado, e o navegador apresenta o texto atualizado nessa página."
+    },
+    "answer": "D",
+    "explanation": "O DOM é o modelo do documento em memória. Ao escrever em textContent, o JavaScript altera o elemento desse documento e o navegador reflete a mudança no ecrã. O ficheiro de origem continua com o conteúdo anterior.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 3
+      },
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 7
+      },
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "id": "true-false-9",
+    "topic": "dom",
+    "difficulty": "media",
+    "type": "teoria",
+    "category": "trueFalse",
+    "prompt": "Verdadeiro ou falso? focus e change descrevem o mesmo evento quando aplicados a um campo de formulário.",
+    "options": {
+      "A": "Falso. focus ocorre quando o campo recebe o foco. change assinala uma alteração confirmada do valor, com o momento exato a depender do tipo de campo.",
+      "B": "Verdadeiro. Os dois nomes representam a entrada do foco no campo, mesmo quando o utilizador não altera o conteúdo.",
+      "C": "Falso. focus só ocorre depois de uma alteração confirmada, e change ocorre sempre que o utilizador seleciona o campo.",
+      "D": "Verdadeiro. Os dois eventos ocorrem exclusivamente quando o formulário é submetido, e ambos indicam que o valor foi alterado."
+    },
+    "answer": "A",
+    "explanation": "Um campo pode receber foco sem que o valor mude. O evento change está ligado à confirmação de uma alteração, por exemplo ao sair de um campo de texto cujo valor mudou, ou ao escolher uma opção num select.",
+    "sources": [
+      {
+        "pdf": "aula03b_DOM.pdf",
+        "page": 30
+      }
+    ]
+  },
+  {
+    "id": "true-false-10",
+    "topic": "react",
+    "difficulty": "media",
+    "type": "teoria",
+    "category": "trueFalse",
+    "prompt": "Verdadeiro ou falso? Uma prop pode transportar uma função que o filho usa para comunicar uma ação ao componente pai.",
+    "options": {
+      "A": "Falso. Uma prop aceita apenas valores apresentados na interface, e funções têm de ser declaradas no filho para serem chamadas por ele.",
+      "B": "Verdadeiro. O React chama automaticamente a função passada como prop sempre que renderiza o filho, que assim comunica a ação.",
+      "C": "Verdadeiro. O pai pode passar uma função como prop e o filho pode chamá-la, por exemplo quando o utilizador carrega num botão.",
+      "D": "Falso. O pai só pode fornecer valores iniciais e, depois da montagem, o filho tem de alterar diretamente as props para informar o pai."
+    },
+    "answer": "C",
+    "explanation": "O objeto de props pode conter uma função fornecida pelo pai. O filho usa essa função num manipulador para sinalizar a ação. Assim, o pai pode decidir como atualizar o próprio estado.",
+    "sources": [
+      {
+        "pdf": "aula04_React_Intro.pdf",
+        "page": 14
+      },
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 7
+      },
+      {
+        "pdf": "aula05_React.pdf",
+        "page": 11
+      }
+    ]
+  },
+  {
+    "id": "true-false-11",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "teoria",
+    "category": "trueFalse",
+    "prompt": "Verdadeiro ou falso? A sequência de registo de dois middlewares Express pode alterar o que o segundo recebe.",
+    "options": {
+      "A": "Verdadeiro. Um middleware anterior pode alterar req e prosseguir para o seguinte, que terá acesso ao mesmo objeto do pedido.",
+      "B": "Falso. O Express agrupa todos os middlewares e executa-os ao mesmo tempo, com uma cópia independente de req para cada função.",
+      "C": "Verdadeiro. O Express executa primeiro o middleware registado mais tarde, de forma a permitir substituir os anteriores.",
+      "D": "Falso. Cada middleware só pode ler os dados enviados pelo cliente, porque o objeto req é recriado entre funções."
+    },
+    "answer": "A",
+    "explanation": "O Express percorre a sequência de middlewares na ordem de registo. Uma função pode alterar req e chamar next(), permitindo que o middleware seguinte veja a alteração. Se responder e terminar o processamento, os seguintes podem nem chegar a correr.",
+    "sources": [
+      {
+        "pdf": "Ficha1_PW26.pdf",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "id": "true-false-12",
+    "topic": "backend",
+    "difficulty": "media",
+    "type": "teoria",
+    "category": "trueFalse",
+    "prompt": "Verdadeiro ou falso? Ativar CORS no Express muda o endereço do frontend para a mesma origem da API.",
+    "options": {
+      "A": "Verdadeiro. Os cabeçalhos CORS alteram a porta que o navegador usa para identificar a origem do frontend.",
+      "B": "Falso. CORS permite que o navegador aplique sempre a política de mesma origem e impede ler respostas de máquinas diferentes.",
+      "C": "Verdadeiro. O middleware redireciona o frontend para o servidor da API e deixa de existir uma comunicação entre duas origens.",
+      "D": "Falso. As origens continuam a depender de protocolo, anfitrião e porta. CORS pode autorizar o navegador a ler a resposta apesar da diferença."
+    },
+    "answer": "D",
+    "explanation": "Uma aplicação nas portas 5173 e 3001 usa duas origens, mesmo no mesmo anfitrião. O middleware CORS acrescenta cabeçalhos de autorização. O navegador interpreta-os sem alterar o endereço de nenhum dos serviços.",
+    "sources": [
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 5
+      },
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 6
+      },
+      {
+        "pdf": "aula08_Node_cont.pdf",
+        "page": 7
+      }
+    ]
+  }
+]

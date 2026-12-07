@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { questionById } from './bank.js'
-import { Code, Correction } from './Quiz.jsx'
+import { Code } from './Code.jsx'
+import { Correction } from './Quiz.jsx'
 import { LETTERS, MODES, REVIEW_MODES, TOPICS, dateFormat, formatTime, getTopicResults, gradeFormat } from './quiz.js'
 
 const STATUSES = { correct: 'Certa', wrong: 'Errada', blank: 'Por responder' }
@@ -39,12 +40,13 @@ function AnswerDetail({ response, index }) {
         <span className={`status ${response.status}`}>{STATUSES[response.status]}</span>
       </summary>
       <div className="detail-content">
-        <Code code={question.code} />
+        <Code code={question.code} language={question.language} />
         <ol className="correction-options" type="A">
           {response.optionOrder.map(option => (
-            <li key={option} className={option === response.correct ? 'correct' : undefined}>
+            <li key={option} className={option === response.correct ? 'correct' : option === response.selected ? 'wrong' : undefined}>
               {question.options[option]}
               {option === response.correct && <strong> · Resposta certa</strong>}
+              {option === response.selected && option !== response.correct && <strong> · A tua resposta</strong>}
             </li>
           ))}
         </ol>

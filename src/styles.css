@@ -115,6 +115,11 @@ select, input[type="number"] { width: 100%; min-width: 0; min-height: 43px; padd
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .badges span, .status { padding: 4px 8px; border-radius: 5px; background: #eaf2ed; color: #245642; font-size: .74rem; font-weight: 700; }
 .code-block { max-width: 100%; overflow: auto; margin: 12px 0; padding: 12px 14px; border-radius: 8px; background: #172d25; color: #e9f6ec; font-size: .83rem; line-height: 1.6; tab-size: 2; }
+.code-block .token-keyword, .code-block .token-tag { color: #f0b4e8; }
+.code-block .token-property, .code-block .token-attribute, .code-block .token-call { color: #ade4fa; }
+.code-block .token-string, .code-block .token-selector { color: #bce7a8; }
+.code-block .token-number { color: #ffd59b; }
+.code-block .token-comment { color: #a7bdb5; }
 .answer-list { display: grid; gap: 8px; margin-top: 15px; }
 .answer { min-width: 0; display: flex; align-items: center; gap: .7rem; padding: 8px 10px; min-height: 52px; border: 1px solid var(--line); border-radius: 9px; background: white; text-align: left; }
 .answer:enabled:not(.selected):hover { border-color: #689c85; background: var(--green-soft); }
@@ -128,7 +133,7 @@ select, input[type="number"] { width: 100%; min-width: 0; min-height: 43px; padd
 .feedback.correct, .status.correct { border-color: #90b8a2; background: #e6f4eb; color: #174e34; }
 .feedback.wrong, .status.wrong { border-color: #e4b6a8; background: var(--danger-soft); color: var(--danger); }
 .feedback { margin-top: 12px; padding: 12px; border: 1px solid; border-radius: 9px; }
-.correction p { margin-top: .3rem; }
+.correction p { margin-top: .3rem; white-space: pre-line; }
 .sources { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: .55rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .83rem; overflow-wrap: anywhere; }
 .question-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .next { margin-left: auto; }
@@ -172,6 +177,7 @@ tbody tr:last-child > * { border-bottom: 0; }
 .correction-options { margin: 0 0 10px; padding-left: 1.5rem; overflow-wrap: anywhere; }
 .correction-options li { padding: .15rem 0; }
 .correction-options .correct { color: var(--green-deep); }
+.correction-options .wrong { color: var(--danger); }
 .history-list { list-style: none; padding: 0; margin: 0; }
 .history-list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .65rem; border-top: 1px solid var(--line); padding: 10px 0; }
 .history-list p, .empty p { font-size: .87rem; color: var(--muted); }

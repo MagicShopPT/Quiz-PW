@@ -3,8 +3,8 @@ import { bank } from './bank.js'
 import { Quiz } from './Quiz.jsx'
 import { History, Results } from './Results.jsx'
 import {
-  DIFFICULTIES, EXAM_COUNTS, MAX_EXAM_MINUTES, MODES, REVIEW_MODES, TOPICS,
-  addResult, eligibleQuestions, getTopicResults, getWrongQuestionIds, gradeFormat, percentFormat, selectQuestions,
+  CATEGORIES, DIFFICULTIES, EXAM_COUNTS, MAX_EXAM_MINUTES, MODES, REVIEW_MODES, TOPICS,
+  addResult, eligibleQuestions, getTopicResults, getWrongQuestionIds, gradeFormat, percentFormat, questionsForCategory, selectQuestions,
 } from './quiz.js'
 import { emptyProfile, loadProfile, saveProfile } from './storage.js'
 
@@ -12,6 +12,7 @@ const initialSettings = {
   mode: 'study',
   reviewMode: 'mistakes',
   includeRecovered: false,
+  category: 'multiple',
   topics: TOPICS.map(topic => topic.id),
   difficulty: 'todos',
   studyCount: '10',
@@ -22,22 +23,27 @@ const initialSettings = {
 }
 
 function Setup({ settings, setSettings, profile, onStart }) {
-  const { mode, reviewMode, includeRecovered, topics, difficulty, studyCount, reviewCount, examCount, timed, minutes } = settings
+  const { mode, reviewMode, includeRecovered, category, topics, difficulty, studyCount, reviewCount, examCount, timed, minutes } = settings
   const reviewingMistakes = mode === 'review' && reviewMode === 'mistakes'
   const pastErrors = reviewingMistakes ? getWrongQuestionIds(profile) : []
   const wrongIds = includeRecovered ? pastErrors : profile.wrongIds
   const pool = eligibleQuestions(bank, { ...settings, topics: initialSettings.topics }, wrongIds)
-  const available = pool.filter(question => topics.includes(question.topic))
+  const categoryPool = questionsForCategory(pool, category)
+  const selectedTopics = pool.filter(question => topics.includes(question.topic))
+  const available = categoryPool.filter(question => topics.includes(question.topic))
+  const examCounts = EXAM_COUNTS.filter(number => number <= available.length)
+  if (examCounts.length === 0 && available.length > 0) examCounts.push(available.length)
+  const examSize = examCounts.findLast(number => number <= examCount) ?? examCounts[0]
   const countField = mode === 'review' ? 'reviewCount' : 'studyCount'
   const requested = Number(mode === 'review' ? reviewCount : studyCount)
-  const count = mode === 'exam' ? examCount : Math.min(requested, available.length)
+  const count = mode === 'exam' ? examSize : Math.min(requested, available.length)
   const validCount = (mode === 'exam' || Number.isInteger(requested)) && count >= 1 && count <= available.length
   const duration = Number(minutes)
   const hasDeadline = mode === 'exam' && timed
   const validTime = !hasDeadline || (Number.isInteger(duration) && duration >= 1 && duration <= MAX_EXAM_MINUTES)
   const allTopics = topics.length === TOPICS.length
   const topicCounts = Object.fromEntries(TOPICS.map(topic => [topic.id, 0]))
-  for (const question of pool) topicCounts[question.topic] += 1
+  for (const question of categoryPool) topicCounts[question.topic] += 1
   const latest = profile.history[0]
   const update = (key, value) => setSettings(previous => ({ ...previous, [key]: value }))
   const toggleTopic = id => update('topics', topics.includes(id) ? topics.filter(topic => topic !== id) : [...topics, id])
@@ -88,6 +94,20 @@ function Setup({ settings, setSettings, profile, onStart }) {
               )}
             </section>
           )}
+          <section aria-labelledby="category-title" className="panel">
+            <h2 id="category-title">Categoria de perguntas</h2>
+            <div className="topic-grid" role="radiogroup" aria-labelledby="category-title">
+              {Object.entries(CATEGORIES).map(([id, label]) => (
+                <label key={id} className={`topic-option ${category === id ? 'selected' : ''}`}>
+                  <span className="topic-name">
+                    {label}
+                    <small>{questionsForCategory(selectedTopics, id).length} disponíveis{id === 'mixed' && ' · Todas as categorias'}</small>
+                  </span>
+                  <input type="radio" name="category" value={id} checked={category === id} onChange={() => update('category', id)} />
+                </label>
+              ))}
+            </div>
+          </section>
           <section aria-labelledby="topics-title" className="panel">
             <div className="section-heading">
               <h2 id="topics-title">Temas</h2>
@@ -120,8 +140,9 @@ function Setup({ settings, setSettings, profile, onStart }) {
               <label>
                 Número de perguntas
                 {mode === 'exam' ? (
-                  <select value={examCount} onChange={event => update('examCount', Number(event.target.value))}>
-                    {EXAM_COUNTS.map(number => <option key={number} value={number}>{number}</option>)}
+                  <select value={examSize ?? ''} disabled={examSize === undefined} onChange={event => update('examCount', Number(event.target.value))}>
+                    {examCounts.length === 0 && <option value="">Sem perguntas disponíveis</option>}
+                    {examCounts.map(number => <option key={number} value={number}>{number}</option>)}
                   </select>
                 ) : (
                   <input type="number" min="1" max={available.length || 1} step="1" value={settings[countField]}
@@ -147,8 +168,7 @@ function Setup({ settings, setSettings, profile, onStart }) {
                 {reviewingMistakes && wrongIds.length === 0 && <p>{pastErrors.length > 0
                   ? 'Sem erros pendentes. Podes incluir erros já corrigidos.'
                   : 'As perguntas que errares ficam disponíveis aqui.'}</p>}
-                {mode === 'review' && available.length === 0 && (!reviewingMistakes || wrongIds.length > 0) && <p>Escolhe outros temas ou outra dificuldade.</p>}
-                {mode === 'exam' && examCount > available.length && <p>Escolhe mais temas, outra dificuldade ou um teste mais curto.</p>}
+                {available.length === 0 && (!reviewingMistakes || wrongIds.length > 0) && <p>Experimenta outra categoria, outros temas ou outra dificuldade.</p>}
                 {mode !== 'exam' && validCount && requested > count && <p>A sessão terá {count} {count === 1 ? 'pergunta' : 'perguntas'}.</p>}
                 {mode !== 'exam' && available.length > 0 && !validCount && <p>Indica um número inteiro de perguntas igual ou superior a 1.</p>}
                 {!validTime && <p>Indica uma duração inteira entre 1 e {MAX_EXAM_MINUTES} minutos.</p>}

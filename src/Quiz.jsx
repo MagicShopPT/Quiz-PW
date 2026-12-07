@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { DIFFICULTIES, LETTERS, MODES, TOPICS, TYPES, formatTime, getClock, makeResult } from './quiz.js'
+import { Code } from './Code.jsx'
+import { CATEGORIES, DIFFICULTIES, LETTERS, MODES, TOPICS, TYPES, formatTime, getClock, makeResult } from './quiz.js'
 
 export function Sources({ sources }) {
   return (
@@ -11,10 +12,6 @@ export function Sources({ sources }) {
       })}
     </ul>
   )
-}
-
-function Code({ code }) {
-  return code ? <pre className="code-block"><code>{code}</code></pre> : null
 }
 
 export function Correction({ question }) {
@@ -128,10 +125,10 @@ export function Quiz({ session, onFinish }) {
           <div className="badges">
             <span>{topic.label}</span>
             <span>{DIFFICULTIES[question.difficulty]}</span>
-            <span>{TYPES[question.type]}</span>
+            <span>{CATEGORIES[question.category] ?? TYPES[question.type]}</span>
           </div>
           <h2 tabIndex="-1" ref={questionRef}>{question.prompt}</h2>
-          <Code code={question.code} />
+          <Code code={question.code} language={question.language} />
           <div className="answer-list" role="group" aria-label="Opções de resposta">
             {question.optionOrder.map((option, position) => {
               const picked = option === selected
@@ -199,5 +196,3 @@ export function Quiz({ session, onFinish }) {
     </div>
   )
 }
-
-export { Code }
